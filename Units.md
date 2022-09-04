@@ -12,6 +12,7 @@ YSFlight and YSFlight Community Edition back-end uses standard [SI units](https:
 | Speed | Mach <br>  Kilometers Per Hour (km/h) <br>  Meters per Second (m/s) <br>  Knots (kt) | Meters per Second (m/s) |
 | Angle | Degrees (deg) <br> Radians (rad) | Radians (rad) |
 | Power | Horsepower (HP) <br>  Jules per Second (J/s) a.k.a. Watts (W) | Watts (W) |
+| Time | Seconds (s) | Seconds (s) |
 
 
 # Unit Conversions
