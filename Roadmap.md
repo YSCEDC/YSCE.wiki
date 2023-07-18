@@ -1,3 +1,7 @@
+# THIS PAGE IS CONSIDERED TO BE DEPRECATED. A NEW ROADMAP WILL BE DEVELOPED IN THE NEAR FUTURE.
+
+
+
 This page details the roadmap for YSFlight Community Edition. Roadmap is currently split between Phases with no determined completion date at this time due to limited resources and knowledge of development pace. Any and all parts of this roadmap may change at any time without notice.
 
 # General Roadmap
