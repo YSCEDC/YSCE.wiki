@@ -72,6 +72,16 @@ The AIRCLASS DATVAR is not a required Aircraft DATVAR for airplanes, but is requ
 | SUBSTNAM AIRPLANE |
 | SUBSTNAM HELICOPTER |
 
+## Engine DATVARs
+
+This section covers the DATVARs associated with engines and the unique DATVARs for Jet and Propeller engines.
+
+
+## Cockpit DATVARs
+
+This section covers the DATVARs that control cockpit views, HUD, Alerts, and Instrument Panel. 
+
+
 
 # Aircraft DATVAR Compendium
 
