@@ -5,7 +5,24 @@ YSFlight Community Edition (YSCE), like YSFlight, uses a data file (.dat) that d
 This page will introduce new YSCE Users and Modders to the specifics of the DATVARs and how they need to be defined in the DAT file, however this page does not go into depth on how the performance and handling DATVARs are used by YSCE calculations.
 
 ##  What Is A DAT Variable?
-A DAT Variable (DATVAR) is an eight-character alpha-numeric code (some exceptions) that defines a particular aspect of YSCE Aircraft. Depending on the DATVAR different inputs, of the correct data type and [units](https://github.com/YSCEDC/YSCE/wiki/Units-(Measurement)) are required to fully define the DATVAR. YSCE retains the legacy YSFlight DATVARs, even if no longer in use in order to maintain backwards compatibility with many older YSFlight Addons.
+A DAT Variable (DATVAR) is an eight-character alpha-numeric code (some exceptions) that defines a particular aspect of YSCE Aircraft. Depending on the DATVAR, different inputs of the correct data type and [units](https://github.com/YSCEDC/YSCE/wiki/Units-(Measurement)) are required to fully define the DATVAR. YSCE retains the legacy YSFlight DATVARs, even if no longer in use in order to maintain backwards compatibility with many older YSFlight Addons.
+
+
+## In-Line DAT Comments
+
+Many of the DATVARs defined in the stock aircraft DAT files will include a brief end-of-line comment explaining what the variable is used for. YSCE separates these comments from the rest of the DATVAR inputs by the "#" character. Anything after the "#" character in a DAT line is treated as comment.
+
+## Full Line DAT Comments
+
+Any line in the DAT File that beings with "REM" will be treated as a full line comment. Many modders will use this to add Modding instructions or credits to the top of a DAT File.
+
+
+## End of File - AUTOCALC
+
+The last line in a DAT File should be "AUTOCALC" this is an instruction to YSCE to begin compiling the DATVARs in the Aircraft DAT File and calculating the performance characteristics of the aircraft.
+
+
+
 
 
 
@@ -16,6 +33,8 @@ This page organizes DATVARs into different categories based broadly speaking wha
 ## Administrative DATVARs
 
 These DATVARs are used by YSCE in order to manage and sort aircraft and define basic expectations for performance and purpose.
+
+
 
 ### IDENTIFY
 
@@ -29,6 +48,8 @@ While not required, it is highly Recommended to encapsulate the IDENTIFY string 
 | IDENTIFY "(HQP)A-4G_[RAAN/NO.805]" |
 
 A common practice to ensure a unique IDENTIFY string, even for common aircraft type/model/series and/or airline, is to use a unique Tag at the beginning to indicate the author or pack of origin. This serves a dual purpose as it makes searching for addons from a particular author or pack much easier.
+
+
 
 ### SUBSTNAM
 
@@ -172,6 +193,111 @@ The PROPVMIN DATVAR is optional for propeller aircraft and should be excluded fr
 
 This section covers the DATVARs that control cockpit views, HUD, Alerts, and Instrument Panel. 
 
+### COCKPITP
+
+The COCPITP DATVAR is required for all aircraft. This defines the location of Cockpit view position that the user will first see in the F1 View mode. This DATVAR requires three Float inputs with [Length Units](https://github.com/YSCEDC/YSCE/wiki/Units-(Measurement)#types-of-units). It is permisable to mix and match Length Units for each input.
+
+| DAT Line Example for COCKPITP | 
+| -- | 
+| COCKPITP -0.553m  1.04m  27.08m  |
+
+
+### COCKPITA
+
+The COCKPITA DATVAR is optional for all aircraft. This defines the neutral angle for the Cockpit View. This is analogous to the angles defined in the [EXCAMERA](#EXCAMERA) DATVAR line. If this DATVAR is not included in a DAT File, YSCE will default to an equivenalt to "COCKPITA 0deg 0deg 0deg".
+
+| DAT Line Example for COCKPITA | 
+| -- | 
+| COCKPITA 0deg -3deg 0deg  |
+
+
+
+### INSTPANL
+
+The INSTPANL DATVAR is not required for any aircraft. If this DATVAR is included then YSCE will default to not showing the HUD and show the default Instrument Panel, an example of which is shown in the image below.
+
+![The default Instrument Panel shown in the stock Airbus 300 Aircraft Model](/YSCEDC/YSCE/blob/master/Documentation/Images/YSCE_Stock_Airbus300_Default_Instrument_Panel.png)
+
+
+If a filepath to an .ist file is included after the INSTPAL DATVAR, then YSCE will use the custom defined instrument panel instead of the default instrument panel, as shown in the stock A6M5 Zero Aircraft Model, a screenshot of which is shown below.
+
+![A custom Instrument Panel shown in the stock A6M5 Zero Aircraft Model](/YSCEDC/YSCE/blob/master/Documentation/Images/YSCE_Stock_A6M5_Zero_Custom_Instrument_Panel.png)
+
+
+| DAT Line Examples for INSTPANL | 
+| -- | 
+| INSTPANL |
+| INSTPANL aircraft/a6m5.ist |
+
+
+A more detailed breakdown of the Cockpit Instrument (IST) file; how it is formatted and the type of instruments that YSCE supports, can be found at this [page](/YSCEDC/YSCE/wiki/Aircraft-Instrument-Panels).
+
+
+### ISPNLPOS
+
+The ISPNLPOS DATVAR is recomended if an Instrument Panel is being used (INSTPANL included in DAT). This DATVAR defines the origin of the displayed instrument panel relative to the COCKPITP position. YSCE expects three floats with Length units. 
+
+| DAT Line Examples for ISPNLPOS | 
+| -- | 
+| ISPNLPOS 0m 1.03m 0.819348m |
+| ISPNLPOS -0.502163m -0.818m 24.372308m |
+
+If an instrument panel is being used, but ISPNLPOS is not defined, YSCE will default to the equivalent of "ISPNLPOS 0.0m 0.0m 1.12m".
+
+
+### ISPNLSCL
+
+The ISPNLSCL DATVAR is optional if an Instrument Panel is being used (INSTPANL included in DAT). This DATVAR defines a scaling factor that should be applied to the instrument panel. If an instrument panel is defined but this DATVAR is not used, then YSCE will use the equivalent of "ISPNLSCL 1.00". This DATVAR takes a decimal percent, so 1.0 would equal 100 percent, 2.0 would be 200%, etc. 
+
+| DAT Line Example for ISPNLSCL | 
+| -- | 
+| ISPNLSCL 0.38 |
+
+If an instrument panel is being used, but ISPNLSCL is not defined in the DAT File, YSCE defaults to the equivalent of "ISPNLSCL 1.0".
+
+
+### ISPNLATT
+
+The ISPNLATT DATVAR is optional if the Instrument Panel is being used (INSTPANL included in DAT). This DATVAR controls the rotation of the Instrument Panel about its origin, allowing the instrument panel to sit flush against an angled mesh face in the cockpit.
+
+
+| DAT Line Example for ISPNLATT | 
+| -- | 
+| ISPNLATT 0deg -9.999828deg 0deg |
+
+
+
+
+### ISPNLHUD
+
+The ISPNLHUD DATVAR is optional. It allows both the HUD and an instrument panel to be displayed at the same time if the variable is set to TRUE.
+
+
+
+### EXCAMERA
+
+| DAT Line Example for EXCAMERA | 
+| -- | 
+| EXCAMERA "CO-PILOT" 0.45m -0.65m 23.95m 0deg 0deg 0deg INSIDE |
+| EXCAMERA "VTAIL" 0m 5.1m -20m 0deg 0deg 0deg OUTSIDE | 
+
+
+### SCRNCNTR
+
+| DAT Line Example for SCRNCNTR | 
+| -- | 
+| SCRNCNTR 0.0 0.5|
+
+
+
+### LOOKOFST
+
+
+
+| DAT Line Example for LOOKOFST | 
+| -- | 
+| LOOKOFST 0m -0.661863m 1.293641m |
+
 
 
 
@@ -181,18 +307,31 @@ This section covers the DATVARs that control cockpit views, HUD, Alerts, and Ins
 
 This table provides a summary of the YSCE Aircraft DATVARs and their expected data types and default [units](https://github.com/YSCEDC/YSCE/wiki/Units-(Measurement)).
 
-| DAT Variable | Data Type | Definition / Purpose | Unit Type | Required? | Category | 
+| DAT Variable | Data Type | Definition / Purpose | Unit Type(s) | Required? | Category | 
 | ------------ | ---| ---------- | --------------- | --------------- | ---- |
 |IDENTIFY | String | The name of the aircraft as it should be displayed in YSCE | N/A | Yes | Admin | 
 | SUBSTANM | String | The name of the aircraft that should be rendered in place of this aircraft if the user does not have it installed. | N/A | Recommended | Admin | 
 | CATEGORY | String | Provides basic sorting and similar performance matching for simulations and Autopilot performance buckets | N/A | Yes | Admin | 
 | AIRCLASS | String | Unlocks helicopter-unique performance and handling. | N/A | Yes (Helicopters) | Admin | 
-| FUELMILI | float | The fuel consumption (weight per second) of a propeller or jet engine when operating at 100% throttle without afterburner.  | Weight | Yes | Engine | 
-| THRSTREV | float | The percentage of the engine's thrust that can be produced in reverse | N/A | No | Engine | 
+| FUELMILI | Float | The fuel consumption (weight per second) of a propeller or jet engine when operating at 100% throttle without afterburner.  | Weight | Yes | Engine | 
+| THRSTREV | Float | The percentage of the engine's thrust that can be produced in reverse | N/A | No | Engine | 
 | AFTBURNR | Boolean | Indication if the aircraft has an after-burning jet engine | N/A | Yes (Afterburner) | Engine | 
-| THRAFTBN | float | The maximum thrust of a jet engine when the afterburner is engaged at 100% throttle at sea level. Requires AFTBURNR TRUE. | Weight | Yes  (Afterburner) | Engine |
-| THRMILIT | float | The maximum thrust of a jet engine when operation 100% throttle without the afterburner engaged at seal level. | Weight | Yes (Jets) | Engine | 
-| FUELABRN | float | The fuel consumption (weight per second) of a jet engine when operating with the afterburner engaged at any throttle setting | Weight | Yes (Afterburner) | Engine | 
-| PROPEFCY | float | The percent efficiency (decimal) of a propeller engine's propeller | N/A | Recommended  (Propeller) | Engine | 
-| PROPELLR | float | The power of a propeller engine | Power | Yes (Propellers) | Engine | 
-| PROPVMIN | float | The speed above which static propeller thrust calculation is disabled | Speed | Recommended (Propeller) | Engine | 
+| THRAFTBN | Float | The maximum thrust of a jet engine when the afterburner is engaged at 100% throttle at sea level. Requires AFTBURNR TRUE. | Weight | Yes  (Afterburner) | Engine |
+| THRMILIT | Float | The maximum thrust of a jet engine when operation 100% throttle without the afterburner engaged at seal level. | Weight | Yes (Jets) | Engine | 
+| FUELABRN | Float | The fuel consumption (weight per second) of a jet engine when operating with the afterburner engaged at any throttle setting | Weight | Yes (Afterburner) | Engine | 
+| PROPEFCY | Float | The percent efficiency (decimal) of a propeller engine's propeller | N/A | Recommended  (Propeller) | Engine | 
+| PROPELLR | Float | The power of a propeller engine | Power | Yes (Propellers) | Engine | 
+| PROPVMIN | Float | The speed above which static propeller thrust calculation is disabled | Speed | Recommended (Propeller) | Engine | 
+| COCKPITP | Float | The position of the cockpit F1 View point | Length | Yes | Cockpit | 
+| COCKPITA | Float | The neutral view direction of the Cockpit F1 View Point | Angle | No | Cockpit |
+| INSTPANL | String | If an instrument panel should be displayed in place of the HUD and the filepath to a custom instrument panel. | N/A | No | Cockpit | 
+| ISPNLPOS | Float | The position of the instrument panel relative to the COCKPITP coordinates. | Length | No | Cockpit | 
+| ISPNLSCL | Float | Controls the scale of the instrument panel | N/A | No | Cockpit | 
+| ISPNLATT | Float | Controls the rotational attiutde of the instrument panel | Angle  | No | Cockpit | 
+| ISPNLHUD | Boolean | Allows both HUD and instrument panel | N/A  | No | Cockpit | 
+| EXCAMERA | String<br>Float<br>Tag | TBD | Length<br>Angle | No | Cockpit | 
+| SCRNCNTR | Float | TBD | N/A  | No | Cockpit | 
+| LOOKOFST | Float | TBD | Length | No | Cockpit | 
+
+
+
