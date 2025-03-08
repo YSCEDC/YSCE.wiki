@@ -42,10 +42,10 @@ The IDENTIFY DATVAR is a required for all Aircraft DAT files and provides the na
 
 While not required, it is highly Recommended to encapsulate the IDENTIFY string in quotation marks as shown in the examples below:
 
-| DAT Line Examples for IDENTIFY | 
-| ----- | 
-| IDENTFIY "F-16C_FIGHTING_FALCON" |
-| IDENTIFY "(HQP)A-4G_[RAAN/NO.805]" |
+```
+IDENTFIY "F-16C_FIGHTING_FALCON"
+IDENTIFY "(HQP)A-4G_[RAAN/NO.805]"
+```
 
 A common practice to ensure a unique IDENTIFY string, even for common aircraft type/model/series and/or airline, is to use a unique Tag at the beginning to indicate the author or pack of origin. This serves a dual purpose as it makes searching for addons from a particular author or pack much easier.
 
