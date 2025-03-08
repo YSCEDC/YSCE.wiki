@@ -1,1 +1,1 @@
-Placeholder wiki page to discuss Aircraft Instrument Panels
+Placeholder wiki page to discuss Aircraft Instrument Panels, the Cockpit Instrument (.ist) file formatting and the different types of instruments that YSCE supports.
