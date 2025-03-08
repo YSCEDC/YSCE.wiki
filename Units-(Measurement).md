@@ -1,10 +1,10 @@
 # Introduction
 
-YSFlight and YSFlight Community Edition back-end uses standard [SI units](https://en.wikipedia.org/wiki/International_System_of_Units), but allows for users to see measurements in a variety of units and allows for performance data to be entered in a variety of units. Whatever allowable unit the user enters, the backend will convert it into standard SI units.
+YSFlight (YSF) and YSFlight Community Edition (YSCE) back-end uses standard [SI units](https://en.wikipedia.org/wiki/International_System_of_Units), but allows for users to see measurements in a variety of units and allows for performance data to be entered in a variety of units. Whatever allowable unit the user enters, the back end will convert it into standard SI units.
 
 # Types of Units
 
-| Type | Units | YSFlight Unit |
+| Type | Units | Default YSCE Unit |
 | -- | -- | -- |
 | Length | Foot (ft) <br> Meter (m) <br> Inch (in) <br> Centameter (Cm) <br> Statute Mile (sm) <br> Nautical Mile (nm) | Meter (m) |
 | Area | Square Inches ($in^2$), <br> Square Meters ($m^2$) | Square Meters ($m^2$) |
