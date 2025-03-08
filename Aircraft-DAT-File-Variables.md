@@ -1,11 +1,12 @@
 # DAT Files & DAT Variables
 
-YSFlight Community Edition (YSCE), like YSFlight, uses a data file (.dat) that defines the performance and handling characteristics of an aircraft along with available weaponry and predefined viewpoints for the player. Specific information is assigned to DAT Variables (DATVARs) which is interpreted by YSCE. Many DATVARs are required in a DAT File, otherwise YSCE cannot properly understand the aircraft's properties. Other DATVARs are optional as YSCE will use default values if absolutly necessary for performance calculations.
+YSFlight Community Edition (YSCE), like YSFlight, uses a data file (.dat) that defines the performance and handling characteristics of an aircraft along with available weaponry and predefined viewpoints for the player. Specific information is assigned to DAT Variables (DATVARs) which is interpreted by YSCE. Many DATVARs are required in a DAT File, otherwise YSCE cannot properly understand the aircraft's properties. Other DATVARs are optional as YSCE will use default values if absolutely necessary for performance calculations.
 
 This page will introduce new YSCE Users and Modders to the specifics of the DATVARs and how they need to be defined in the DAT file, however this page does not go into depth on how the performance and handling DATVARs are used by YSCE calculations.
 
 ##  What Is A DAT Variable?
-A DAT Variable (DATVAR) is an eight-character alpha-numeric code that defines a particular aspect of YSCE Aircraft. Depending on the DATVAR different inputs, of the correct data type and [units](https://github.com/YSCEDC/YSCE/wiki/Units-(Measurement)) are required to fully define the DATVAR. YSCE retains the legacy YSFlight DATVARs, even if no longer in use in order to maintain backwards compatibility with many older YSFlight Addons.
+A DAT Variable (DATVAR) is an eight-character alpha-numeric code (some exceptions) that defines a particular aspect of YSCE Aircraft. Depending on the DATVAR different inputs, of the correct data type and [units](https://github.com/YSCEDC/YSCE/wiki/Units-(Measurement)) are required to fully define the DATVAR. YSCE retains the legacy YSFlight DATVARs, even if no longer in use in order to maintain backwards compatibility with many older YSFlight Addons.
+
 
 
 # DAT VARs By Category
@@ -20,7 +21,7 @@ These DATVARs are used by YSCE in order to manage and sort aircraft and define b
 
 The IDENTIFY DATVAR is a required for all Aircraft DAT files and provides the name of the aircraft as it should be displayed to the user in menus and in-game HUD circle overlays. This is YSCE's unique identifier for an aircraft, so when defining this variable, it should be completely unique. YSCE only recognizes the first 32 characters in the IDENTIFY string. If there are multiple aircraft where the IDENTIFY string is identical in the first 32 characters, YSCE will load the same aircraft with the same name it first encountered in all the air*.lst files combined.
 
-While not required, it is highly recomended to encapsulate the IDENTIFY string in quotation marks as shown in the examples below:
+While not required, it is highly Recommended to encapsulate the IDENTIFY string in quotation marks as shown in the examples below:
 
 | DAT Line Examples for IDENTIFY | 
 | ----- | 
@@ -31,7 +32,7 @@ A common practice to ensure a unique IDENTIFY string, even for common aircraft t
 
 ### SUBSTNAM
 
-The SUBSTNAM DATVAR is a recomemnded Aircraft DATVAR, and is highly recomended for optimal user experience. This DATVAR is only used in server-play as a way for the addon author to define the IDENTIFY name of an alternate Aircraft to render in place of this Aircraft for any user that does not have this Aircraft installed. The name provided must be an exact match to another aircraft's IDENTIFY name. 
+The SUBSTNAM DATVAR is a recommended Aircraft DATVAR, and is highly Recommended for optimal user experience. This DATVAR is only used in server-play as a way for the addon author to define the IDENTIFY name of an alternate Aircraft to render in place of this Aircraft for any user that does not have this Aircraft installed. The name provided must be an exact match to another aircraft's IDENTIFY name. 
 
 | DAT Line Examples for SUBSTNAM | 
 | ----- | 
@@ -46,7 +47,7 @@ The CATEGORY DATVAR is a required Aircraft DATVAR. The CATEGORY is used for two 
 - Filtering or limiting aircraft of similar types to appear in search results or simulations
 - Defining general autopilot performance
 
-The table below shows all of the availble CATEGORY values and some of the common ways YSFlight and YSCE modders assign the CATEGORY options.
+The table below shows all of the available CATEGORY values and some of the common ways YSFlight and YSCE modders assign the CATEGORY options.
 
 | CATEGORY | Typical uses|
 | --- | --- |
@@ -65,21 +66,114 @@ The table below shows all of the availble CATEGORY values and some of the common
 
 ### AIRCLASS
 
-The AIRCLASS DATVAR is not a required Aircraft DATVAR for airplanes, but is required for Helicopters. YSCE uses AIRCLASS to calculate thrust ground characteristics. 
+The AIRCLASS DATVAR is not a required Aircraft DATVAR for airplanes, but is required for Helicopters. YSCE uses the Helicopter AIRCLASS to calculate certain ground and thrust characteristics unique to helicopters.
 
 | DAT Line Examples for AIRCLASS | 
 | ----- | 
 | SUBSTNAM AIRPLANE |
 | SUBSTNAM HELICOPTER |
 
+
+
 ## Engine DATVARs
 
-This section covers the DATVARs associated with engines and the unique DATVARs for Jet and Propeller engines.
+This section covers the DATVARs common between Jet and Propeller engines. The two engine models mostly use different DATVARs. YSCE only supports a single engine type for an aircraft and so only one set of DATVARs should appear in a DAT file.
+
+
+### FUELMILI
+
+The FUELMILI DATVAR is a required DATVAR for all aircraft. This defines the maximum fuel consumption (weight per second) when the jet engine is operating at 100% throttle without afterburner. For propeller aircraft this defines the maixmum fuel consumption (weight per second) when the propeller engine is operating at 100% throttle.
+
+
+| DAT Line Examples for FUELMILI | 
+| -- | 
+| FUELMILI 5.0kg  |
+| FUELMILI 2lb |
+
+
+### THRSTREV
+
+The THRSTREV is optional for all aircraft. This defines the percentage of the engine's thrust that can be reversed, as a decimal percent (0 to 1 representing 0 to 100%), when the reverse thrust command is engaged. YSCE will accept all numeric values but will bound the interpreted input to between 0 and 1. If this DATVAR is not included in the DAT File, there will be no reverse thrust for the aircraft.
+
+| DAT Line Example for THRSTREV | 
+| -- | 
+| THRSTREV 0.1  |
+
+
+## Jet Engine DATVARs
+
+### AFTBURNR
+
+The AFTBURNR DATVAR is a required Aircraft DATVAR for aircraft with jet engines. When set to TRUE, it permits after-burning jet engine operation. When set to FALSE it keeps jet engines to non-after-burning operation. The general practice is to leave this set to FALSE for propeller aircraft.
+
+### THRAFTBN
+
+The THRAFTBN DATVAR is a required DATVAR for aircraft with after-burning jet engines (AFTBURNR TRUE). This defines the maximum thrust of the Jet Engine when operating at 100% Afterburner at sea level.
+
+| DAT Line Examples for THRAFTBN | 
+| -- | 
+| THRAFTBN 30.0t |
+| THRAFTBN 5000lb |
+
+
+### THRMILIT
+
+The THRMILIT DATVAR is a required DATVAR for aircraft with jet engines. This defines the maximum thrust of the Jet Engine when operating at 100% thrust without afterburner at sea level.
+
+| DAT Line Examples for THRMILIT | 
+| -- | 
+| THRMILIT 15.0t  |
+| THRMILIT 2000lb |
+
+
+### FUELABRN
+
+The FUELABRN DATVAR is a required DATVAR for aircraft with after-burning jet engines. This defines the fuel consumption (weight per second) when the jet engine is operating the afterburner. The fuel flow does not change with throttle, only when the afterburner is engaged.
+
+| DAT Line Examples for FUELABRN | 
+| -- | 
+| FUELABRN 9.0kg  |
+| FUELABRN 10lb |
+
+
+
+## Propeller DATVARs
+
+While YSFlight has the REALPROP propeller engine model, this is being depreciated in YSCE. The basic (legacy YSFlight) Propeller engine model is the only one allowed for YSCE and uses the DATVARs in this section.
+
+### PROPEFCY
+
+The PROPEFCY DATVAR is optional for propeller aircraft and should be excluded from DAT Files for jet engine aircraft. This variable defines the overall efficiency of the propeller as a decimal percent (0 to 1 representing 0 to 100%). If not defined in the DAT file, YSCE will use a default value of 0.7, or 70% efficient. 
+
+| DAT Line Example for PROPEFCY | 
+| -- | 
+| PROPEFCY 0.825  |
+
+
+
+### PROPELLR
+
+The PROPEFCY DATVAR is required for propeller aircraft and should be excluded from DAT Files for jet engine aircraft. This variable defines the rated power of a propeller engine. If an aircraft has multiple propeller engine, this variable should be the sum of all the engines rated powers.
+
+| DAT Line Example for PROPELLR | 
+| -- | 
+| PROPELLR 15000.0HP  |
+| PROPELLR 5000 J/s  |
+
+
+
+### PROPVMIN
+
+The PROPVMIN DATVAR is optional for propeller aircraft and should be excluded from DAT Files for jet engine aircraft. This defines the speed at which will change the method for calculating propeller thrust. Below this speed, YSCE will use a static thrust model. Above this speed YSCE will account for the airspeed of the aircraft and how that influences thrust. If not defined, YSCE will assume a default 30 meters per second.
+
 
 
 ## Cockpit DATVARs
 
 This section covers the DATVARs that control cockpit views, HUD, Alerts, and Instrument Panel. 
+
+
+
 
 
 
@@ -90,6 +184,15 @@ This table provides a summary of the YSCE Aircraft DATVARs and their expected da
 | DAT Variable | Data Type | Definition / Purpose | Unit Type | Required? | Category | 
 | ------------ | ---| ---------- | --------------- | --------------- | ---- |
 |IDENTIFY | String | The name of the aircraft as it should be displayed in YSCE | N/A | Yes | Admin | 
-| SUBSTANM | String | The name of the aircraft that should be rendered in place of this aircraft if the user does not have it installed. | N/A | Recomended | Admin | 
+| SUBSTANM | String | The name of the aircraft that should be rendered in place of this aircraft if the user does not have it installed. | N/A | Recommended | Admin | 
 | CATEGORY | String | Provides basic sorting and similar performance matching for simulations and Autopilot performance buckets | N/A | Yes | Admin | 
 | AIRCLASS | String | Unlocks helicopter-unique performance and handling. | N/A | Yes (Helicopters) | Admin | 
+| FUELMILI | float | The fuel consumption (weight per second) of a propeller or jet engine when operating at 100% throttle without afterburner.  | Weight | Yes | Engine | 
+| THRSTREV | float | The percentage of the engine's thrust that can be produced in reverse | N/A | No | Engine | 
+| AFTBURNR | Boolean | Indication if the aircraft has an after-burning jet engine | N/A | Yes (Afterburner) | Engine | 
+| THRAFTBN | float | The maximum thrust of a jet engine when the afterburner is engaged at 100% throttle at sea level. Requires AFTBURNR TRUE. | Weight | Yes  (Afterburner) | Engine |
+| THRMILIT | float | The maximum thrust of a jet engine when operation 100% throttle without the afterburner engaged at seal level. | Weight | Yes (Jets) | Engine | 
+| FUELABRN | float | The fuel consumption (weight per second) of a jet engine when operating with the afterburner engaged at any throttle setting | Weight | Yes (Afterburner) | Engine | 
+| PROPEFCY | float | The percent efficiency (decimal) of a propeller engine's propeller | N/A | Recommended  (Propeller) | Engine | 
+| PROPELLR | float | The power of a propeller engine | Power | Yes (Propellers) | Engine | 
+| PROPVMIN | float | The speed above which static propeller thrust calculation is disabled | Speed | Recommended (Propeller) | Engine | 
