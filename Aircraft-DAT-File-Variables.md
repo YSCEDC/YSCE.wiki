@@ -7,6 +7,25 @@ This page will introduce new YSCE Users and Modders to the specifics of the DATV
 ##  What Is A DAT Variable?
 A DAT Variable (DATVAR) is an eight-character alpha-numeric code (some exceptions) that defines a particular aspect of YSCE Aircraft. Depending on the DATVAR, different inputs of the correct data type and [units](https://github.com/YSCEDC/YSCE/wiki/Units-(Measurement)) are required to fully define the DATVAR. YSCE retains the legacy YSFlight DATVARs, even if no longer in use in order to maintain backwards compatibility with many older YSFlight Addons.
 
+## Order of Coordinates & Angles
+
+There are many DATVARs that require positional coordinates or a particular 3D angle to be defined.
+
+### Position Coordinate Order
+
+When defining a position, YSCE expects the three pieces of positional information in the following order:
+
+1. Left/Right, Positive Right
+2. Up/Down, Positive Up
+3. Fore/Aft, Positive Forward
+
+### Angle Order
+
+When defining a 3D Angle, YSCE expects three pieces of angle information in the following order:
+
+1. Rotation about Vertical Axis (Positive Left)
+2. Rotation about Horizon (Positive Up)
+3. Rotation about Fore-Aft Axis (Positive Right Roll)
 
 ## In-Line DAT Comments
 
@@ -17,12 +36,9 @@ Many of the DATVARs defined in the stock aircraft DAT files will include a brief
 Any line in the DAT File that beings with "REM" will be treated as a full line comment. Many modders will use this to add Modding instructions or credits to the top of a DAT File.
 
 
-## End of File - AUTOCALC
+## End of File (AUTOCALC)
 
 The last line in a DAT File should be "AUTOCALC" this is an instruction to YSCE to begin compiling the DATVARs in the Aircraft DAT File and calculating the performance characteristics of the aircraft.
-
-
-
 
 
 
@@ -55,11 +71,11 @@ A common practice to ensure a unique IDENTIFY string, even for common aircraft t
 
 The SUBSTNAM DATVAR is a recommended Aircraft DATVAR, and is highly Recommended for optimal user experience. This DATVAR is only used in server-play as a way for the addon author to define the IDENTIFY name of an alternate Aircraft to render in place of this Aircraft for any user that does not have this Aircraft installed. The name provided must be an exact match to another aircraft's IDENTIFY name. 
 
-| DAT Line Examples for SUBSTNAM | 
-| ----- | 
-| SUBSTNAM "F-18C_HORNET" |
+```
+SUBSTNAM "F-18C_HORNET"
+```
 
-Because most YSCE users do not un-install the default aircraft that come with YSCE, these are the most common choices for use in the SUBSTNAM line as most users will have something representative of the missing aircraft to look at. Since YSCE does not have all possible aircraft types that might need a default replacement for the SUBSTNAM, most modders will choose something of similar size or type as the Aircraft they are creating. For example, since there is no default F-35 in YSCE, a modder releasing an F-35 aircraft might select the stock F-22 as a replacement since it is a stealth fighter aircraft, or perhaps the stock F-16 since it is a single-engine multi-role fighter aircraft.
+Because most YSCE users do not uninstall the default aircraft that come with YSCE, these are the most common choices for use in the SUBSTNAM line as most users will have something representative of the missing aircraft to look at. Since YSCE does not have all possible aircraft types that might need a default replacement for the SUBSTNAM, most modders will choose something of similar size or type as the Aircraft they are creating. For example, since there is no default F-35 in YSCE, a modder releasing an F-35 aircraft might select the stock F-22 as a replacement since it is a stealth fighter aircraft, or perhaps the stock F-16 since it is a single-engine multi-role fighter aircraft.
 
 
 ### CATEGORY
@@ -89,10 +105,10 @@ The table below shows all of the available CATEGORY values and some of the commo
 
 The AIRCLASS DATVAR is not a required Aircraft DATVAR for airplanes, but is required for Helicopters. YSCE uses the Helicopter AIRCLASS to calculate certain ground and thrust characteristics unique to helicopters.
 
-| DAT Line Examples for AIRCLASS | 
-| ----- | 
-| SUBSTNAM AIRPLANE |
-| SUBSTNAM HELICOPTER |
+```
+AIRCLASS AIRPLANE
+AIRCLASS HELICOPTER
+```
 
 
 
@@ -106,19 +122,19 @@ This section covers the DATVARs common between Jet and Propeller engines. The tw
 The FUELMILI DATVAR is a required DATVAR for all aircraft. This defines the maximum fuel consumption (weight per second) when the jet engine is operating at 100% throttle without afterburner. For propeller aircraft this defines the maixmum fuel consumption (weight per second) when the propeller engine is operating at 100% throttle.
 
 
-| DAT Line Examples for FUELMILI | 
-| -- | 
-| FUELMILI 5.0kg  |
-| FUELMILI 2lb |
+```
+FUELMILI 5.0kg
+FUELMILI 2lb
+```
 
 
 ### THRSTREV
 
 The THRSTREV is optional for all aircraft. This defines the percentage of the engine's thrust that can be reversed, as a decimal percent (0 to 1 representing 0 to 100%), when the reverse thrust command is engaged. YSCE will accept all numeric values but will bound the interpreted input to between 0 and 1. If this DATVAR is not included in the DAT File, there will be no reverse thrust for the aircraft.
 
-| DAT Line Example for THRSTREV | 
-| -- | 
-| THRSTREV 0.1  |
+```
+THRSTREV 0.1
+```
 
 
 ## Jet Engine DATVARs
@@ -131,30 +147,30 @@ The AFTBURNR DATVAR is a required Aircraft DATVAR for aircraft with jet engines.
 
 The THRAFTBN DATVAR is a required DATVAR for aircraft with after-burning jet engines (AFTBURNR TRUE). This defines the maximum thrust of the Jet Engine when operating at 100% Afterburner at sea level.
 
-| DAT Line Examples for THRAFTBN | 
-| -- | 
-| THRAFTBN 30.0t |
-| THRAFTBN 5000lb |
+```
+THRAFTBN 30.0t
+THRAFTBN 5000lb
+```
 
 
 ### THRMILIT
 
 The THRMILIT DATVAR is a required DATVAR for aircraft with jet engines. This defines the maximum thrust of the Jet Engine when operating at 100% thrust without afterburner at sea level.
 
-| DAT Line Examples for THRMILIT | 
-| -- | 
-| THRMILIT 15.0t  |
-| THRMILIT 2000lb |
+```
+THRMILIT 15.0t
+THRMILIT 2000lb
+```
 
 
 ### FUELABRN
 
 The FUELABRN DATVAR is a required DATVAR for aircraft with after-burning jet engines. This defines the fuel consumption (weight per second) when the jet engine is operating the afterburner. The fuel flow does not change with throttle, only when the afterburner is engaged.
 
-| DAT Line Examples for FUELABRN | 
-| -- | 
-| FUELABRN 9.0kg  |
-| FUELABRN 10lb |
+```
+FUELABRN 9.0kg
+FUELABRN 10lb
+```
 
 
 
@@ -166,9 +182,9 @@ While YSFlight has the REALPROP propeller engine model, this is being depreciate
 
 The PROPEFCY DATVAR is optional for propeller aircraft and should be excluded from DAT Files for jet engine aircraft. This variable defines the overall efficiency of the propeller as a decimal percent (0 to 1 representing 0 to 100%). If not defined in the DAT file, YSCE will use a default value of 0.7, or 70% efficient. 
 
-| DAT Line Example for PROPEFCY | 
-| -- | 
-| PROPEFCY 0.825  |
+```
+PROPEFCY 0.825
+```
 
 
 
@@ -176,10 +192,10 @@ The PROPEFCY DATVAR is optional for propeller aircraft and should be excluded fr
 
 The PROPEFCY DATVAR is required for propeller aircraft and should be excluded from DAT Files for jet engine aircraft. This variable defines the rated power of a propeller engine. If an aircraft has multiple propeller engine, this variable should be the sum of all the engines rated powers.
 
-| DAT Line Example for PROPELLR | 
-| -- | 
-| PROPELLR 15000.0HP  |
-| PROPELLR 5000 J/s  |
+```
+PROPELLR 15000.0HP 
+PROPELLR 5000 J/s
+```
 
 
 
@@ -195,20 +211,20 @@ This section covers the DATVARs that control cockpit views, HUD, Alerts, and Ins
 
 ### COCKPITP
 
-The COCPITP DATVAR is required for all aircraft. This defines the location of Cockpit view position that the user will first see in the F1 View mode. This DATVAR requires three Float inputs with [Length Units](https://github.com/YSCEDC/YSCE/wiki/Units-(Measurement)#types-of-units). It is permisable to mix and match Length Units for each input.
+The COCPITP DATVAR is required for all aircraft. This defines the location of Cockpit view position that the user will first see in the F1 View mode. This DATVAR requires three Float inputs with [Length Units](https://github.com/YSCEDC/YSCE/wiki/Units-(Measurement)#types-of-units). It is permissible to mix and match Length Units for each input.
 
-| DAT Line Example for COCKPITP | 
-| -- | 
-| COCKPITP -0.553m  1.04m  27.08m  |
+```
+COCKPITP -0.553m  1.04m  27.08m 
+```
 
 
 ### COCKPITA
 
-The COCKPITA DATVAR is optional for all aircraft. This defines the neutral angle for the Cockpit View. This is analogous to the angles defined in the [EXCAMERA](#EXCAMERA) DATVAR line. If this DATVAR is not included in a DAT File, YSCE will default to an equivenalt to "COCKPITA 0deg 0deg 0deg".
+The COCKPITA DATVAR is optional for all aircraft. This defines the neutral angle for the Cockpit View. This is analogous to the angles defined in the [EXCAMERA](#EXCAMERA) DATVAR line. If this DATVAR is not included in a DAT File, YSCE will default to an equivalent to "COCKPITA 0deg 0deg 0deg".
 
-| DAT Line Example for COCKPITA | 
-| -- | 
-| COCKPITA 0deg -3deg 0deg  |
+```
+COCKPITA 0deg -3deg 0deg 
+```
 
 
 
@@ -224,10 +240,10 @@ If a filepath to an .ist file is included after the INSTPAL DATVAR, then YSCE wi
 ![A custom Instrument Panel shown in the stock A6M5 Zero Aircraft Model](/YSCEDC/YSCE/blob/master/Documentation/Images/YSCE_Stock_A6M5_Zero_Custom_Instrument_Panel.png)
 
 
-| DAT Line Examples for INSTPANL | 
-| -- | 
-| INSTPANL |
-| INSTPANL aircraft/a6m5.ist |
+```
+INSTPANL
+INSTPANL aircraft/a6m5.ist
+```
 
 
 A more detailed breakdown of the Cockpit Instrument (IST) file; how it is formatted and the type of instruments that YSCE supports, can be found at this [page](/YSCEDC/YSCE/wiki/Aircraft-Instrument-Panels).
@@ -235,12 +251,12 @@ A more detailed breakdown of the Cockpit Instrument (IST) file; how it is format
 
 ### ISPNLPOS
 
-The ISPNLPOS DATVAR is recomended if an Instrument Panel is being used (INSTPANL included in DAT). This DATVAR defines the origin of the displayed instrument panel relative to the COCKPITP position. YSCE expects three floats with Length units. 
+The ISPNLPOS DATVAR is recommended if an Instrument Panel is being used (INSTPANL included in DAT). This DATVAR defines the origin of the displayed instrument panel relative to the COCKPITP position. YSCE expects three floats with Length units. 
 
-| DAT Line Examples for ISPNLPOS | 
-| -- | 
-| ISPNLPOS 0m 1.03m 0.819348m |
-| ISPNLPOS -0.502163m -0.818m 24.372308m |
+```
+ISPNLPOS 0m 1.03m 0.819348m
+ISPNLPOS -0.502163m -0.818m 24.372308m
+```
 
 If an instrument panel is being used, but ISPNLPOS is not defined, YSCE will default to the equivalent of "ISPNLPOS 0.0m 0.0m 1.12m".
 
@@ -249,9 +265,9 @@ If an instrument panel is being used, but ISPNLPOS is not defined, YSCE will def
 
 The ISPNLSCL DATVAR is optional if an Instrument Panel is being used (INSTPANL included in DAT). This DATVAR defines a scaling factor that should be applied to the instrument panel. If an instrument panel is defined but this DATVAR is not used, then YSCE will use the equivalent of "ISPNLSCL 1.00". This DATVAR takes a decimal percent, so 1.0 would equal 100 percent, 2.0 would be 200%, etc. 
 
-| DAT Line Example for ISPNLSCL | 
-| -- | 
-| ISPNLSCL 0.38 |
+```
+ISPNLSCL 0.38
+```
 
 If an instrument panel is being used, but ISPNLSCL is not defined in the DAT File, YSCE defaults to the equivalent of "ISPNLSCL 1.0".
 
@@ -261,10 +277,9 @@ If an instrument panel is being used, but ISPNLSCL is not defined in the DAT Fil
 The ISPNLATT DATVAR is optional if the Instrument Panel is being used (INSTPANL included in DAT). This DATVAR controls the rotation of the Instrument Panel about its origin, allowing the instrument panel to sit flush against an angled mesh face in the cockpit.
 
 
-| DAT Line Example for ISPNLATT | 
-| -- | 
-| ISPNLATT 0deg -9.999828deg 0deg |
-
+```
+ISPNLATT 0deg -9.999828deg 0deg 
+```
 
 
 
@@ -276,30 +291,48 @@ The ISPNLHUD DATVAR is optional. It allows both the HUD and an instrument panel 
 
 ### EXCAMERA
 
-| DAT Line Example for EXCAMERA | 
-| -- | 
-| EXCAMERA "CO-PILOT" 0.45m -0.65m 23.95m 0deg 0deg 0deg INSIDE |
-| EXCAMERA "VTAIL" 0m 5.1m -20m 0deg 0deg 0deg OUTSIDE | 
+The EXCAMERA DATVAR is optional. It allows additional viewpoints to be defined for the player to cycle through by pressing F1 multiple times. There are four general pieces of information that needs to be defined.
+
+- Name (Not used for anything in-game, only for DAT File clarity)
+- Position
+- Neutral view direction
+- Inside or Outside the aircraft
+
+```
+EXCAMERA "CO-PILOT" 0.45m -0.65m 23.95m 0deg 0deg 0deg INSIDE
+EXCAMERA "VTAIL" 0m 5.1m -20m 0deg 0deg 0deg OUTSIDE
+```
+
+| Location | What Happens | 
+| -- | -- | 
+| INSIDE | Inside the Cockpit, where the cockpit visual file will be rendered. |
+| OUTSIDE | Outside the aircraft, where the cockpit visual file will NOT be rendered.|
+| CABIN | Same as INSIDE, with Instrument Panel and HUD disabled. |
+| NOHUD [1] | Disables the HUD for INSIDE or OUTSIDE options | 
+| NOINSTPANEL [1] | Disables the instrument panel for INSIDE or OUTSIDE options | 
+
+[1] These can be added to another option, but combined is the same as the CABIN option.
 
 
 ### SCRNCNTR
 
-| DAT Line Example for SCRNCNTR | 
-| -- | 
-| SCRNCNTR 0.0 0.5|
+The SCRNCNTR DATVAR is not a required DATVAR for YSCE Aircraft. This DATVAR allows the modder to fix the center point of the screen so that the Instrument Panel or HUD does not shift it. The first value controls the horizontal position of the center and the second controls the vertical.
 
+```
+SCRNCNTR 0.0 0.5
+```
 
 
 ### LOOKOFST
 
+The LOOKOFST DATVAR is not a required DATVAR for YSCE Aircraft. This DATVAR influences the F7 and F8 View Modes.
 
 
-| DAT Line Example for LOOKOFST | 
-| -- | 
-| LOOKOFST 0m -0.661863m 1.293641m |
+```
+LOOKOFST 0m -0.661863m 1.293641m
+```
 
-
-
+<b>Editor's Note:</b> This DATVAR is not well understood and this section will be revisited when more is known and a better explanation can be provided.
 
 
 
@@ -327,11 +360,9 @@ This table provides a summary of the YSCE Aircraft DATVARs and their expected da
 | INSTPANL | String | If an instrument panel should be displayed in place of the HUD and the filepath to a custom instrument panel. | N/A | No | Cockpit | 
 | ISPNLPOS | Float | The position of the instrument panel relative to the COCKPITP coordinates. | Length | No | Cockpit | 
 | ISPNLSCL | Float | Controls the scale of the instrument panel | N/A | No | Cockpit | 
-| ISPNLATT | Float | Controls the rotational attiutde of the instrument panel | Angle  | No | Cockpit | 
+| ISPNLATT | Float | Controls the rotational attitude of the instrument panel | Angle  | No | Cockpit | 
 | ISPNLHUD | Boolean | Allows both HUD and instrument panel | N/A  | No | Cockpit | 
-| EXCAMERA | String<br>Float<br>Tag | TBD | Length<br>Angle | No | Cockpit | 
-| SCRNCNTR | Float | TBD | N/A  | No | Cockpit | 
-| LOOKOFST | Float | TBD | Length | No | Cockpit | 
-
-
+| EXCAMERA | String<br>Float<br>Tag | Provides additional fixed viewpoints the player can cycle through by pressing F1. | Length<br>Angle | No | Cockpit | 
+| SCRNCNTR | Float | Controls where the view point is relative to the screen.  | N/A  | No | Cockpit | 
+| LOOKOFST | Float | Modifies the F7 and F8 view points | Length | No | Cockpit | 
 
