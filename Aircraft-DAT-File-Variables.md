@@ -335,6 +335,66 @@ LOOKOFST 0m -0.661863m 1.293641m
 <b>Editor's Note:</b> This DATVAR is not well understood and this section will be revisited when more is known and a better explanation can be provided.
 
 
+### INITZOOM
+
+The INITZOOM DATVAR is not a required DATVAR for YSCE Aircraft. This DATVAR defines the initial zoom state when switching to the Cockpit (F1) Viewpoint. If not defined in the DAT File, YSCE use the equivalent of "INITZOOM 1.0".
+
+```
+INITZOOM 1.7
+```
+
+
+
+***
+
+## Landing & Arresting Gear
+
+YSCE needs to know the location of the landing gear/skids and arresting hook in order to properly position the aircraft when on ground and carrier decks.
+
+### LEFTGEAR
+The LEFTGEAR DATVAR is an optional variable for all YSCE Aircraft. This defines the 3D location of the aircraft's left main landing gear wheel/skid. If LEFTGEAR is not defined in the DAT File, YSCE will use the equivalent of "LEFTGEAR -3.0m -1.0m -3.0m".
+
+```
+LEFTGEAR -1.2m -1.70m -1.65m
+```
+
+When defining LEFTGEAR, make sure the first variable is always negative. Failure to do so may cause an aircraft to flip 180 degrees onto its back when landing.
+
+
+### RIGHGEAR
+
+The RIGHGEAR DATVAR is an optional variable for all YSCE Aircraft. This defines the 3D location of the aircraft's right main landing gear wheel/skid. If RIGHGEAR is not defined in the DAT File, YSCE will use the equivalent of "RIGHGEAR  3.0m -1.0m -3.0m".
+
+```
+RIGHGEAR  1.2m -1.70m -1.65m
+```
+
+When defining RIGHGEAR, make sure the first variable is always negative. Failure to do so may cause an aircraft to flip 180 degrees onto its back when landing.
+
+
+### WHELGEAR
+
+The WHELGEAR DATVAR is an optional variable for all YSCE Aircraft. This defines the 3D location of the aircraft's Nose wheel center, or tail dragger wheel/skid center. If WHELGEAR is not defined in the DAT File, YSCE will use the equivalent of "WHELGEAR 0.0m -1.0m 2.0m".
+```
+WHELGEAR  0.0m -1.65m  3.15m
+```
+
+### ARRESTER
+
+The ARRESTER DATVAR is an optional variable for all YSCE aircraft. This defines the 3D location of the arresting hook when deployed and capable of catching an aircraft carrier's arresting wire. This is used to render the arresting wire "connected" to the aircraft at the appropriate location. If ARRESTER is not defined in the DAT File, YSCE will use the equivalent of "ARRESTER 0.0m -3.0m -1.0m".
+
+```
+ARRESTER  0.0m -1.70m -5.57m
+```
+
+### TIREFRIC
+
+The TIREFRIC DATVAR is an optoinal variable for all YSCE aircraft. This defines the Drag Coefficient of the wheels which influences how much drag the wheels creates while on the ground when the brakes are not on. This is then combined with the aerodynamic drag to determine how fast the aircraft will slow down. If not defined, YSCE will use the equivalent of "TIREFRIC 0.0".
+
+```
+TIREFRIC 0.09
+```
+
 
 # Aircraft DATVAR Compendium
 
@@ -365,4 +425,8 @@ This table provides a summary of the YSCE Aircraft DATVARs and their expected da
 | EXCAMERA | String<br>Float<br>Tag | Provides additional fixed viewpoints the player can cycle through by pressing F1. | Length<br>Angle | No | Cockpit | 
 | SCRNCNTR | Float | Controls where the view point is relative to the screen.  | N/A  | No | Cockpit | 
 | LOOKOFST | Float | Modifies the F7 and F8 view points | Length | No | Cockpit | 
-
+| INITZOOM | Float | Defines the initial zoom level | N/A | No | Cockpit |
+| LEFTGEAR | Float | Location of Left Landing Gear | Length | No | Landing Gear |
+| RIGHGEAR | Float | Location of Right Landing Gear | Length | No | Landing Gear |
+| WHELGEAR | Float | Location of Nose/Tail Wheel | Length | No | Landing Gear |
+| ARRESTER | Float | Location of Arresting Hook Point | Length | No | Landing  Gear |
