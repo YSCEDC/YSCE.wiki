@@ -46,10 +46,12 @@ The last line in a DAT File should be "AUTOCALC" this is an instruction to YSCE 
 
 This page organizes DATVARs into different categories based broadly speaking what the DATVAR is used for. 
 
+***
+
+
 ## Administrative DATVARs
 
 These DATVARs are used by YSCE in order to manage and sort aircraft and define basic expectations for performance and purpose.
-
 
 
 ### IDENTIFY
@@ -110,7 +112,7 @@ AIRCLASS AIRPLANE
 AIRCLASS HELICOPTER
 ```
 
-
+***
 
 ## Engine DATVARs
 
@@ -203,7 +205,7 @@ PROPELLR 5000 J/s
 
 The PROPVMIN DATVAR is optional for propeller aircraft and should be excluded from DAT Files for jet engine aircraft. This defines the speed at which will change the method for calculating propeller thrust. Below this speed, YSCE will use a static thrust model. Above this speed YSCE will account for the airspeed of the aircraft and how that influences thrust. If not defined, YSCE will assume a default 30 meters per second.
 
-
+***
 
 ## Cockpit DATVARs
 
@@ -396,6 +398,56 @@ TIREFRIC 0.09
 ```
 
 
+***
+
+
+## Smoke
+
+YSCE provides the option to define one or more smoke generation points with different colors of smoke set to default. The player must select smoke during the aircraft selection process, but Smoke can be added
+
+### SMOKEGEN
+
+SMOKEGEN is an optional DATVAR for YSCE. It is used to define a 3D position for a smoke generator. YSCE will read in the first 8 SMOKEGENs defined in the DAT File. Each Smoke Generator is assigned an index, starting at zero, based on the order in which they appear in twh DAT File. If not defined, YSCE will default to the equivalent of "SMOKEGEN 0.0m 0.0m 0.0m" if the user adds smoke to the aircraft in the aircraft selection menu.
+
+```
+SMOKEGEN -0.3m -0.35m -7.75m
+```
+
+### SMOKECOL
+
+SMOKECOL is an optional DATVAR for YSCE and provides the option of defining a default smoke color (YSCE uses the [RGB Color Model](https://en.wikipedia.org/wiki/RGB_color_model) to define colors) to specific smoke generators. SMOKECOL expects four inputs in the following order:
+- The Smoke Generator id (starts at zero) that the smoke color is for, or "ALL" to define the smoke color for all generators.
+- The Red RGB Color level (0-255)
+- The Green RGB Color level (0-255)
+- The Blue RGB Color level (0-255)
+
+```
+SMOKECOL 0 128 32 32
+SMOKECOL ALL 128 32 128
+```
+
+One recomended technique for defining SMOKEGEN and SMOKECOL is to alternate between them as such:
+
+```
+SMOKEGEN -7.92m -2.22m 6.60m  #SMOKE GENERATOR POSITION
+SMOKECOL 0 128 32 32
+SMOKEGEN  7.92m -2.22m 6.60m  #SMOKE GENERATOR POSITION
+SMOKECOL 1 32 32 128
+```
+
+If SMOKECOL is not defined, YSCE will default to the equivalent of "SMOKECOL ALL 255 255 255", and let the player overwrite smoke color in the aircraft selection menu.
+
+
+### SMOKEOIL
+
+SMOKEOIL is an optional DATVAR for YSCE and allows modders to account for the weight of the smoke oil system on the aircraft. This weight is added to the aircraft's gross weight. Once Smoke is added to an aircraft in the Aircraft selection, it always has the ability to generate smoke and will not consume smoke oil.
+
+```
+SMOKEOIL 100.0kg
+```
+
+***
+
 # Aircraft DATVAR Compendium
 
 This table provides a summary of the YSCE Aircraft DATVARs and their expected data types and default [units](https://github.com/YSCEDC/YSCE/wiki/Units-(Measurement)).
@@ -430,3 +482,6 @@ This table provides a summary of the YSCE Aircraft DATVARs and their expected da
 | RIGHGEAR | Float | Location of Right Landing Gear | Length | No | Landing Gear |
 | WHELGEAR | Float | Location of Nose/Tail Wheel | Length | No | Landing Gear |
 | ARRESTER | Float | Location of Arresting Hook Point | Length | No | Landing  Gear |
+| SMOKEGEN | Float | Location of Smoke Generator | Length | No | Smoke |
+| SMOKECOL | Integer<br>String | Default color of smoke generator(s) | N/A | No | Smoke | 
+| SMOKEOIL | Float | Weight of Smoke Generation Equipment | Weight | No | Smoke |
