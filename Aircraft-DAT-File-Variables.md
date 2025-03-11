@@ -391,7 +391,7 @@ ARRESTER  0.0m -1.70m -5.57m
 
 ### TIREFRIC
 
-The TIREFRIC DATVAR is an optoinal variable for all YSCE aircraft. This defines the Drag Coefficient of the wheels which influences how much drag the wheels creates while on the ground when the brakes are not on. This is then combined with the aerodynamic drag to determine how fast the aircraft will slow down. If not defined, YSCE will use the equivalent of "TIREFRIC 0.0".
+The TIREFRIC DATVAR is an optoinal variable for all YSCE aircraft. This defines the [Coefficient of Friction](https://simple.wikipedia.org/wiki/Coefficient_of_friction) of the wheels which influences how much drag the wheels creates while on the ground when the brakes are not on. This is then combined with the aerodynamic drag to determine how fast the aircraft will slow down. If not defined, YSCE will use the equivalent of "TIREFRIC 0.0".
 
 ```
 TIREFRIC 0.09
