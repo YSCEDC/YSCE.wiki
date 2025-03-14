@@ -25,7 +25,11 @@ When defining a 3D Angle, YSCE expects three pieces of angle information in the 
 
 1. Rotation about Vertical Axis (Positive Left)
 2. Rotation about Horizon (Positive Up)
-3. Rotation about Fore-Aft Axis (Positive Right Roll)
+3. Rotation about Fore-Aft Axis (Positive Left Roll)
+
+### Vector Order
+
+There are some instances where YSCE requires a 3D vector to be defined. In these instances, YSCE will interpret the inputs to be a [Unit Vector](https://en.wikipedia.org/wiki/Unit_vector) with the coordinates in the same order as the Position Coordinate Input. While YSCE will accept vectors with magnitudes other than 1, these are for the most part normalized and converted to a unit vector.
 
 ## In-Line DAT Comments
 
@@ -46,12 +50,10 @@ The last line in a DAT File should be "AUTOCALC" this is an instruction to YSCE 
 
 This page organizes DATVARs into different categories based broadly speaking what the DATVAR is used for. 
 
-***
-
-
 ## Administrative DATVARs
 
 These DATVARs are used by YSCE in order to manage and sort aircraft and define basic expectations for performance and purpose.
+
 
 
 ### IDENTIFY
@@ -113,6 +115,8 @@ AIRCLASS HELICOPTER
 ```
 
 ***
+
+
 
 ## Engine DATVARs
 
@@ -347,6 +351,7 @@ INITZOOM 1.7
 
 
 
+
 ***
 
 ## Landing & Arresting Gear
@@ -397,9 +402,37 @@ The TIREFRIC DATVAR is an optoinal variable for all YSCE aircraft. This defines 
 TIREFRIC 0.09
 ```
 
+### RETRGEAR - TBD if we want it in this section
+
+RETRGEAR is an optional DATVAR which tells YSCE if the aircraft's landing gear are retractable. If not defined in the DAT File, YSCE defaults to the equivalent of "RETRGEAR TRUE".
+
+```
+RETRGEAR FALSE
+RETRGEAR TRUE
+```
+
+
+### CDBYGEAR - TBD if we want it in this section
+
+CDBYGEAR is an optional DATVAR which tells YSCE how much the aircraft's [Drag Coefficient](https://en.wikipedia.org/wiki/Drag_coefficient) is changed by deploying the landing gear. When the landing gear is retracted, the aircraft's Drag Coefficient is reduced. If CDBYGEAR is not defined in a DAT File, YSCE will default to the equivalent of "CDYBYGEAR 0.0".
+
+```
+CDBYGEAR 0.5
+```
+
+
+### GEARHORN - TBD if we want it in this section
+
+GEARHORN is an optional DATVAR which will enable YSCE to sound a "gear not down" alert in the aircraft is descending, below 500ft, with the gear not down, slow near the landing speed, and with flaps down as if intending to land. If you are creating an acrobatic Aircraft, you may consider setting this to FALSE in order to reduce the number of distractions while performing low-altitude aerobatics. If GEARHORN is not defined in the DAT File, YSCE will default to the equivalent of "GEARHORN TRUE"
+
+```
+GEARHORN FALSE 
+GEARHORN TRUE
+```
+
+
 
 ***
-
 
 ## Smoke
 
@@ -446,6 +479,45 @@ SMOKEOIL is an optional DATVAR for YSCE and allows modders to account for the we
 SMOKEOIL 100.0kg
 ```
 
+
+***
+
+## Thrust Vectoring
+
+YSCE provides the ability for an aircraft to have the engine's nominal thrust direction in one other than the centerline of the aircraft. While some real-life aircraft have [thrust vectoring](https://en.wikipedia.org/wiki/Thrust_vectoring) that is integrated with the flight controls system (F-22, Su-57, etc.) in YSCE the thrust vectoring is either fixed (in the case of helicopters) or player-controlled between two DAT File defined vectors. The player-controlled YSCE Thrust Vectoring is most similar to the [Harrier](https://en.wikipedia.org/wiki/Harrier_jump_jet) or [V-22](https://en.wikipedia.org/wiki/Bell_Boeing_V-22_Osprey) where the nozzles or engines themselves are changing direction relative to the aircraft's fuselage.
+
+For Helicopters, the thrust vectoring section of the DAT File should generally have the same TRSTVCTR0 and TRSTVCTR1 values like such:
+
+```
+TRSTVCTR TRUE
+TRSTDIR0 0.0m 8.0m 0.4m 
+TRSTDIR1 0.0m 8.0m 0.4m 
+```
+
+### TRSTVCTR
+
+TRSTVCTR is an optional DATVAR for YSCE aircraft which indicates if an aircraft has player-controlled engine thrust vectoring capabilities. When TRSTVCTR is set to TRUE YSCE will permit the player to control the aircraft's thrust direction by swinging between two vectors defined in  TRSTDIR0 and TRSTDIR1. When TRSTVCTR is not defined, YSCE defaults to the equivalent of "TRSTVCTR TRUE".
+
+```
+TRSTVCTR FALSE
+```
+
+
+### TRSTDIR0
+
+TRSTDIR0 is an optional DATVAR for YSCE aircraft and is only used when TRSTVCTR is set to TRUE. This vector defines the direction of the aircraft's normal engine thrust output (when not in reverse thrust) and usually corresponds with the high-speed engine or nozzle position. If TRSTDIR0 is not defined in the DAT File, or TRSTVCTR is set to FALSE, YSCE will use the equivalent of "TRSTDIR0 0.0m 0.0m 1.0m".
+
+```
+TRSTDIR0 0.0m 8.0m 0.4m 
+```
+
+### TRSTDIR1
+
+TRSTDIR1 is an optional DATVAR for YSCE aircraft and is only used when TRSTVCTR is set to TRUE. This vector defines the direction of the aircraft's engine thrust output when the aircraft is configured for off-normal thrust direction (when not in reverse thrust). If TRSTDIR1 is not defined in the DAT File, or TRSTVCTR is set to FALSE, YSCE will use the equivalent of "TRSTDIR1 0.0m 0.0m 1.0m".
+
+```
+TRSTDIR0 0.0m 1.0m 0.0m 
+```
 ***
 
 # Aircraft DATVAR Compendium
@@ -458,6 +530,7 @@ This table provides a summary of the YSCE Aircraft DATVARs and their expected da
 | SUBSTANM | String | The name of the aircraft that should be rendered in place of this aircraft if the user does not have it installed. | N/A | Recommended | Admin | 
 | CATEGORY | String | Provides basic sorting and similar performance matching for simulations and Autopilot performance buckets | N/A | Yes | Admin | 
 | AIRCLASS | String | Unlocks helicopter-unique performance and handling. | N/A | Yes (Helicopters) | Admin | 
+ | --- | --- | --- | --- | --- | --- |
 | FUELMILI | Float | The fuel consumption (weight per second) of a propeller or jet engine when operating at 100% throttle without afterburner.  | Weight | Yes | Engine | 
 | THRSTREV | Float | The percentage of the engine's thrust that can be produced in reverse | N/A | No | Engine | 
 | AFTBURNR | Boolean | Indication if the aircraft has an after-burning jet engine | N/A | Yes (Afterburner) | Engine | 
@@ -467,6 +540,7 @@ This table provides a summary of the YSCE Aircraft DATVARs and their expected da
 | PROPEFCY | Float | The percent efficiency (decimal) of a propeller engine's propeller | N/A | Recommended  (Propeller) | Engine | 
 | PROPELLR | Float | The power of a propeller engine | Power | Yes (Propellers) | Engine | 
 | PROPVMIN | Float | The speed above which static propeller thrust calculation is disabled | Speed | Recommended (Propeller) | Engine | 
+ | --- | --- | --- | --- | --- | --- |
 | COCKPITP | Float | The position of the cockpit F1 View point | Length | Yes | Cockpit | 
 | COCKPITA | Float | The neutral view direction of the Cockpit F1 View Point | Angle | No | Cockpit |
 | INSTPANL | String | If an instrument panel should be displayed in place of the HUD and the filepath to a custom instrument panel. | N/A | No | Cockpit | 
@@ -478,10 +552,28 @@ This table provides a summary of the YSCE Aircraft DATVARs and their expected da
 | SCRNCNTR | Float | Controls where the view point is relative to the screen.  | N/A  | No | Cockpit | 
 | LOOKOFST | Float | Modifies the F7 and F8 view points | Length | No | Cockpit | 
 | INITZOOM | Float | Defines the initial zoom level | N/A | No | Cockpit |
+ | --- | --- | --- | --- | --- | --- |
 | LEFTGEAR | Float | Location of Left Landing Gear | Length | No | Landing Gear |
 | RIGHGEAR | Float | Location of Right Landing Gear | Length | No | Landing Gear |
 | WHELGEAR | Float | Location of Nose/Tail Wheel | Length | No | Landing Gear |
 | ARRESTER | Float | Location of Arresting Hook Point | Length | No | Landing  Gear |
+| RETRGEAR | Boolean | Indication if the Aircraft's landing gear are retractable | N/A | No | Landing Gear |
+| CDBYGEAR | float | The change to the Aircraft's Drag Coefficient by extending the landing gear | N/A | No | Landing Gear |
+| GEARHORN | Boolean | Suppresses the audio que that the landing gear are not extended when in a landing configuration | N/A | No | Landing Gear |
+ | --- | --- | --- | --- | --- | --- |
 | SMOKEGEN | Float | Location of Smoke Generator | Length | No | Smoke |
 | SMOKECOL | Integer<br>String | Default color of smoke generator(s) | N/A | No | Smoke | 
 | SMOKEOIL | Float | Weight of Smoke Generation Equipment | Weight | No | Smoke |
+ | --- | --- | --- | --- | --- | --- |
+| TRSTVCTR | Boolean | Indication if the aircraft has off-centerline thrust directions | N/A | No | Thrust Vectoring |
+| TRSTDIR0 | Length | The neutral / normal conventional flight thrust direction vector | Length | No | Thrust Vectoring |
+| TRSTDIR1 | Length | The diverted thrust direction vector | Length | No | Thrust Vectoring |
+ | --- | --- | --- | --- | --- | --- |
+
+
+
+# Depreciated DATVARs
+
+YSFlight evolved over nearly 2 decades of development. As such [Captain YS](https://github.com/captainys) found different and sometimes better ways to acomplish the same thing, leading to some DATVARs no longer being the YSFlight & YSCE Community standard. You may see these DATVARs in various older DAT Files, but they should not be used for YSCE.
+
+**Editor Note:** This section is still being developed.
