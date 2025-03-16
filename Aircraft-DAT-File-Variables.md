@@ -519,6 +519,157 @@ TRSTDIR1 is an optional DATVAR for YSCE aircraft and is only used when TRSTVCTR 
 TRSTDIR0 0.0m 1.0m 0.0m 
 ```
 ***
+<br>
+
+## Variable Geometry Wing
+
+YSFlight and YSCE have the option for Variable Geometry Wings (VGW), like the [F-14](https://en.wikipedia.org/wiki/Grumman_F-14_Tomcat) or [Tu-160](https://en.wikipedia.org/wiki/Tupolev_Tu-160). If the aircraft visual model (.dnm file) is properly animated, then certain components will move with the VGW specifications in the DAT File.
+
+### VARGEOMW
+
+VARGEOMW is not a required DATVAR for YSCE aircraft. It controls whether or not the aircraft has VGW and if YSCE should enable VGW performance and animations. If VARGEOMW is not defined in the DAT File, YSCE defaults to the equivalent of "VARGEOMW FALSE".
+
+```
+VARGEOMW TRUE
+```
+
+### VAPORPO0
+
+VAPORPO0 is an optional DATVAR for YSCE aircraft. It indicates where the wing tip is when fully swept back. This position is used as the origin of wing tip vorticies when the aircraft is above 4g. YSCE assumes a symmetric wing tip position and so only one side is defined. When not defined, YSCE uses the equivalent of "VAPORPO0 5.0m 0.0m 0.0m".
+
+```
+VAPORPO0  5.1m  0.55m -5.60m
+```
+	
+
+### VAPORPO1
+
+VAPORPO1 is an optional DATVAR for YSCE aircraft. It indicates where the wing tip is when fully swept forward. This position is used as the origin of wing tip vorticies when the aircraft is above 4g. YSCE assumes a symmetric wing tip position and so only one side is defined. When not defined, YSCE uses the equivalent of "VAPORPO1 5.0m 0.0m 0.0m".
+
+```
+VAPORPO1  8.6m  0.55m -3.20m
+```
+
+**NOTE:** For aircraft without Variable Geometry Wing, VAPORPO0 and VAPORPO1 should be set to the same value.
+
+### VGWSPED1
+
+VGWSPED1 is an optional DATVAR for YSCE aircraft with VGW. It defines the automatic wing sweep speed at which the wings start to sweep back. If the aircraft is at or below this speed, the wings will be fully swept forward.
+
+```
+VGWSPED1 200kt
+VGWSPED1 0.5MACH
+```
+
+**NOTE:** If this variable is defined with a MACH speed, then it will be converted to meters per second (m/s) assuming ground level Mach to speed conversion. 
+
+### VGWSPED2
+
+VGWSPED2 is an optional DATVAR for YSCE aircraft with VGW. It defines the automatic wing sweep speed at which the wings will be fully swept back. If the aircraft is at or above this speed, the wings will be fully swept back.
+
+```
+VGWSPED2 400kt
+VGWSPED2 0.7MACH
+```
+
+**NOTE:** If this variable is defined with a MACH speed, then it will be converted to meters per second (m/s) assuming ground level Mach to speed conversion. 
+
+
+### VRGMNOSE
+
+VRGMNOSE is an optional DATVAR for YSCE aircraft which permits the VGW animation and player controls to be used without a performance change and just control slow-speed/high-speed VGW animations. If this DATVAR is not defined in the DAT File, YSCE will default to the equivalent of "VRGMNOSE FALSE".
+
+```
+VRGMNOSE TRUE
+```
+
+### CTLATVGW
+
+CTLATVGW is an optional DATVAR in YSCE and defines if the Aircraft's VGW wings will be automatically controlled by YSCE or if the player must control the VGW sweep angle. If not defined in the DAT File, YSCE will use the equivalent of "CTLATVGW TRUE".
+
+```
+CTLATVGW FALSE
+```
+
+### CTLINVGW
+
+CTLINVGW is an optional DATVAR in YSCE and defines the initial state at which the VGW sweep will be set when an aircraft is spanwed in at, regardless of the aircraft's airspeed. YSCE reads the input as a decimal percent between 0 and 1 and will bound inputs to this range if outside of it, where 0 defines fully swept back and 1 defines fully swept forward.
+
+
+```
+CTLINVGW 0.5
+```
+
+### CLVARGEO
+
+CLVARGEO is an optional DATVAR for YSCE Aircraft which defines the change in the aircraft's [Lift Coefficient](https://en.wikipedia.org/wiki/Lift_coefficient) when the VGW sweeps from full aft to full forward. When at an intermediate mid-sweep position, the change in Lift Coefficient is linearly interpolated. When not defined in the DAT File, YSCE uses the equivalent of "CLVARGEO 0.0".
+
+```
+CLVARGEO 0.6
+```
+
+### CDVARGEO
+
+CLVARGEO is an optional DATVAR for YSCE Aircraft which defines the change in the aircraft's [Drag Coefficient](https://en.wikipedia.org/wiki/Drag_coefficient) when the VGW sweeps full forward. When at an intermediate mid-sweep position, the change in Drag Coefficient is linearly interpolated. When not defined in the DAT File, YSCE uses the equivalent of "CDVARGEO 0.0".
+
+```
+CDVARGEO 1.2
+```
+
+***
+<br>
+
+
+## Flaps
+
+YSCE has the ability to model the lift and drag charactaristics of landing flaps. 
+
+### CLBYFLAP
+
+CLBYFLAP is an optional DATVAR in YSCE which defines how much the [Lift Coefficient](https://en.wikipedia.org/wiki/Lift_coefficient) increases when the flaps are deployed to 100%. If this DATVAR is not defined in a DAT File, YSCE defaults to the equivalent of "CLBYFLAP 0.0". 
+
+```
+CLBYFLAP 0.2
+```
+
+### CDBYFLAP
+
+CDBYFLAP is an optional DATVAR in YSCE which defines how much the [Drag Coefficient](https://en.wikipedia.org/wiki/Drag_coefficient) increases when the flaps are deployed to 100%. If this DATVAR is not defined in the DAT File, YSCE defaults to the equivalent of "CDBYFLAP 0.0" 
+
+```
+CLBYFLAP 0.3
+```
+
+### FLAPPOSI
+
+FLAPPOSI is an optional DATVAR in YSCE which allows for custom flap position settings to be defined. If FLAPPOSI is not defined in the DAT File, YSCE defaults to the traditional 5 step flap progression which is the equivalent of:
+```
+FLAPPOSI 0
+FLAPPOSI 0.25
+FLAPPOSI 0.5
+FLAPPOSI 0.75
+FLAPPOSI 1.0
+```
+
+However with FLAPPOSI, an unlimited number of Flap Position can be defined through which the player can step through. Flap position values (decimal percent) must start at zero and end at one, and increase with each additional FLAPPOSI entry.
+
+```
+FLAPPOSI 0.0
+FLAPPOSI 0.4
+FLAPPOSI 1.0
+```
+
+### CTLIFLAP
+
+CTLIFLAP is an optional DATVAR for YSCE aircraft which defines the initial Flap position when an aircraft spawns in. When not defined in a DAT File, YSCE defaults to the equivalent of "CTLIFLAP 0.0".
+
+```
+CTLIFLAP 0.25
+```
+
+***
+
+<br>
 
 # Aircraft DATVAR Compendium
 
@@ -569,6 +720,22 @@ This table provides a summary of the YSCE Aircraft DATVARs and their expected da
 | TRSTDIR0 | Length | The neutral / normal conventional flight thrust direction vector | Length | No | Thrust Vectoring |
 | TRSTDIR1 | Length | The diverted thrust direction vector | Length | No | Thrust Vectoring |
  | --- | --- | --- | --- | --- | --- |
+ | VARGEOMW | Boolean | Controls if an Aircraft has Variable Geometry Wings  | N/A  | No |  VGW |
+ | VAPORPO0 | Float | Wingtip position when wings are fully swept back | Length | No |  VGW | 
+ | VAPORPO1 | Float | Wingtop position when wings are fully swept forward | Length | No |  VGW |
+ | VGWSPED1 | Float | Speed at which wings automatically begin to sweep back | Speed | No |  VGW |
+ | VGWSPED2 | Float | Speed at which wings automatically reach fully swept back | Speed | No |  VGW |
+ | VRGMNOSE | Boolean | If the VGW definition is for a nose (concorde) | N/A | No |  VGW |
+ | CTLATVGW | Boolean | If the VGW is controlled by YSCE  | N/A | No |  VGW |
+ | CTLINVGW | Percent | The initial VGW position | N/A | No |  VGW |
+ | CLVARGEO | Float | The change in Life Coefficient due to VGW | N/A | No |  VGW |
+ | CDVARGEO | Float | The change in Drag Coefficinet due to VGW |  N/A | No |  VGW |
+ | --- | --- | --- | --- | --- | --- |
+ | CLBYFLAP | Float | Increase in Lift Coefficient due to full flaps | N/A | No | Flaps|
+| CDBYFLAP | Float | Increase in Drag Coefficient due to full flaps | N/A | No | Flaps|
+| FLAPPOSI | Float | Defines custom flap positions | N/A | No | Flaps |
+| CTLIFLAP | Float | Defines the intial flap position when the aircraft spawns. | N/A | No | Flaps |
+
 
 
 
