@@ -22,4 +22,4 @@ $$IAS = TAS \times \sqrt\frac{\rho_{alt}}{1.225}$$
 Where
 * $$IAS$$ is the Indicated Airspeed
 * $$TAS$$ is the True Airspeed
-* $$\rho_{alt}$$ is the Air Density at the aircraft's altitude.
+* $$\rho_{alt}$$ is the [Air Density](#air-density) at the aircraft's altitude.
