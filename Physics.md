@@ -23,3 +23,64 @@ Where
 * $$IAS$$ is the Indicated Airspeed
 * $$TAS$$ is the True Airspeed
 * $$\rho_{alt}$$ is the [Air Density](#air-density) at the aircraft's altitude.
+
+
+
+
+# Jet Engines
+
+The Jet Engine performance calculations are relatively straight forward and a function of DATVARs and Altitude.
+
+## Jet Engine Thrust
+
+The thrust of the jet engine is calculated based on the DAT file, throttle setting and altitude (in the form of the jet engine thrust efficiency). This equation does not account for thrust reversers or thrust vectoring.
+
+For non-afterburning operations:
+
+$$T = \eta   \times   Thr   \times   THRMILIT$$
+
+For afterburning operations: 
+
+$$T = \eta   \times   THRMILIT   \times   (THRAFTBN   -   THRMILIT)   \times   Thr$$
+
+Where:
+- $\eta$ is the Jet Engine Thrust Efficiency
+- $Thr$ is the throttle (0 to 1, where 0 = idle, 1 = max)
+<br>
+
+## Jet Engine Thrust Efficiency
+
+The Jet Engine Thrust Effiency $\eta$ is a function of altitude. For all altitudes between 0 and 32000m, $\eta$ is a one-dimensional linear interpolation of the table. For all values outside the table, the value of the closest is used.
+
+| Altitude (m) | $\eta$ |
+| ------------ | ------ | 
+| -2000 | 1 | 
+|4000 | 1|
+| 12000 | 0.6 | 
+| 16000 | 0.3 | 
+| 20000 | 0.084991 | 
+| 31999 | 0.084991 | 
+| 32000 | 0 | 
+
+
+## Jet Engine Fuel Consumption
+
+The DAT file defines the sea-level fuel consumption at maximum afterburning and non-afterburning throttle settings. 
+<br>
+
+### YSFlight Fuel Consumption
+
+For Afterburning operations:
+
+$$\dot{F} = dt   \times   FUELABRN$$
+
+For non-Afterburning operations:
+
+$$\dot{F} = dt   \times   FUELMILI   \times   Thr$$
+
+Where:
+- $\dot{F}$ is the change in fuel weight
+- $dt$ is the change in time
+- $Thr$ is the throttle setting
+
+<br>
