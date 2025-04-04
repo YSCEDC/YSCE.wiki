@@ -66,9 +66,6 @@ The Jet Engine Thrust Effiency $\eta$ is a function of altitude. For all altitud
 ## Jet Engine Fuel Consumption
 
 The DAT file defines the sea-level fuel consumption at maximum afterburning and non-afterburning throttle settings. 
-<br>
-
-### YSFlight Fuel Consumption
 
 For Afterburning operations:
 
