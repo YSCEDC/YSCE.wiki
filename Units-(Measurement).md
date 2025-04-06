@@ -18,7 +18,7 @@ YSFlight (YSF) and YSFlight Community Edition (YSCE) back-end uses standard [SI 
 
 # Unit Conversions
 
-YSFCE uses the following equations to convert units to the default units used for internal calculations
+YSCE uses the following equations to convert units to the default units used for internal calculations
 
 | Type | Unit | Equation | Output|
 | - | - | - | - |
