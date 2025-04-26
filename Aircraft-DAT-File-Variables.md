@@ -666,6 +666,87 @@ CTLIFLAP is an optional DATVAR for YSCE aircraft which defines the initial Flap 
 ```
 CTLIFLAP 0.25
 ```
+***
+<br>
+
+## Weapons
+
+There are a variety of depreciated weapon DATVARs that YSCE still recognizes. They are listed at the end of this page. This section focuses on the current DATVARs that are not for machine guns or turrets. Both turret and machine gun DATVARs are handled in separate sections.
+
+YSCE uses a shorthand notation for the differernt weapons. Refer to the [YSCE Weapons](/YSCEDC/YSCE/wiki/YSCE-Weapons) page for more information. 
+
+### HRDPOINT
+
+HRDPOINT is an optional DATVAR for YSCE aircraft but is required if the aircraft will carry weapons except for guns. The core of the moddern YSCE weapon defintion is the Hardpoint. This DATVAR tells YSCE where weapons should be positioned and what weapons and how many are allowed on the hardpoint. While multiple weapon types can be defined as "allowed" for a hardpoint, the hardpoint can only carry one type of weapon in-game. This DATVAR uses YSCE [Weapon Codes](/YSCEDC/YSCE/wiki/YSCE-Weapons#weapon-notation) to denote specific weapons.
+
+<b>NOTE:</b> Unlike other YSCE DATVARs, HRDPOINT lines cannot have an [in-line comment](/YSCEDC/YSCE/wiki/Aircraft-DAT-File-Variables#in-line-dat-comments) at the end of the line. This will cause the game to crash.
+
+
+```
+HRDPOINT  4.1m -1.2m -1.5m AGM65 B500 B250 B500HD
+HRDPOINT -4.1m -1.2m -1.5m AGM65 B500 B250 B500HD
+```
+
+NOTE: Duplicate weapon codes on a HRDPOINT defnition does not do anything. If multiple weapons of the same type are allowed on a hardpoint, the following notation is used:
+
+```
+HRDPOINT 1.0m 1.0m 1.0m B500*3
+```
+
+Fuel tanks can be added, and custom fuel quantities can be defined for each hardpoint using the following notation:
+
+```
+HRDPOINT 1.0m 1.0m 1.0m FUEL&500
+HRDPOINT -1.0m 1.0m 1.0m FUEL&2000
+```
+
+To define Hardpoints in Internal Weapons Bays that require the weapons bay to be open to release, add the "$INTERNAL" tag to the end of the Hardpoint definition line.
+
+```
+HRDPOINT -5.0m 1.0m 1.0m B500*4 $INTERNAL
+```
+
+
+The order that the HRDPOINT DATVARs are defined in controls which Hardpoints get weapons first when adding weapons during the pre-flight setup. It is recommended that HRDPOINTs be defined in mirrored left/right pairs, so that weapons are loaded roughly symmetrically. This will support players trying to get realistic weapon configurations on the aircraft they want to fly in-game.
+
+
+### WPNSHAPE
+
+WPNSHAPE is an optional DATVAR in YSCE that allows a custom weapon "skin" to be used inplace of the default weapons "skins". YSCE provides two states, STATIC and FLYING, which allows for the appearance of weapons to change between when they are carried vs when they are flying. Often this is used to "deploy" wings or add a rocket exhaust flame when a weapon is flying.
+
+```
+WPNSHAPE AIM120 STATIC users/HQPGAC/weapons/aim-120a_static.srf
+WPNSHAPE AIM120 FLYING users/HQPGAC/weapons/aim-120a_flying.srf
+```
+
+A common use for these custom shapes is to make the static rocket appear like a rocket pod and the flying rocket look like he actual projectile.
+
+
+### LMTBYHDP
+
+LMTBYHDP is an optional DATVAR which will limit the number of weapons that can be loaded to the total number of slots available in HRDPOINT definitions. If LMTBYHDP is set to FALSE, then the DATVARs which define the maximum number of a weapon that can be loaded.
+```
+LMTBYHDP TRUE
+LMTBYHDP FALSE
+```
+
+### LOADWEPN
+
+LOADWEPN is an optional DATVAR which allows for the aircraft to have a default weapon loadout with the weapons filling the first available HRDPOINT slots. This DATVAR uses the [Weapon Codes](/YSCEDC/YSCE/wiki/YSCE-Weapons#weapon-notation) to indicate which weapons are used.
+
+```
+LOADWEPN B500 2
+LOADWEPN AGM65 2
+```
+
+The one difference is with external fuel tanks, where the tanks' fuel load will be defined for each instance of "LOADWEPN FUEL". In the situation where 3 external fuel tanks are defined, two underwing and one center line which is larger, and the underwing HRDPOINTs are defined before the Centerline HRDPOINT, then this is how it would be defined:
+
+```
+LOADWEPN FUEL 800
+LOADWEPN FUEL 800
+LOADWEPN FUEL 1000
+``` 
+
 
 ***
 
