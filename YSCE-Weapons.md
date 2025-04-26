@@ -21,3 +21,6 @@ YSCE uses the following shorthand notations used in DAT Files.
 [2] This is the empty weight of the fuel tank. Weight loaded into the fuel tank is separately added and accounted for.
 
 
+# Weapon Skins
+
+In YSCE, there are two weapon states: FLYING and STATIC. Each can be represented with a unique mesh (SRF or DNM) file. The default files are located YSCE/misc folder. Whenever a weapon is loaded by an aircraft, if a custom weapon skin is not defined in the DAT File, YSCE will use the corresponding default mesh from this folder.
