@@ -14,14 +14,14 @@ The specific formatting and customization of instruments in the instrument panel
 
 ### Round Instruments
 
-Round instruments (e.g. airspeed indicator) are positioned by 3 variables:
+Round instruments (e.g. airspeed indicator) are positioned by 3 variables in the following order:
 1. Horizontal Coordinate
 2. Vertical Coordinate
 3. Instrument Radius
 
 ### Rectangular Instruments
 
-Rectangular Instruments (e.g. Flap Position) are defined by 4 variables:
+Rectangular Instruments (e.g. Flap Position) are defined by 4 variables in the following order:
 1. Upper Left Corner Horizontal Coordinate
 2. Upper Left Corner Vertical Coordinate
 3. Lower Right Corner Horizontal Coordinate
