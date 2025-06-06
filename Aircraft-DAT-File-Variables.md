@@ -13,7 +13,7 @@ There are many DATVARs that require positional coordinates or a particular 3D an
 
 ### Position Coordinate Order
 
-When defining a position, YSCE expects the three pieces of positional information in the following order:
+When defining a position, YSCE expects the three pieces of positional information in the following order. This will be defined with length units, but the actual units will only be a factor if different units are used for different coordinates.
 
 1. Left/Right, Positive Right
 2. Up/Down, Positive Up
@@ -21,7 +21,7 @@ When defining a position, YSCE expects the three pieces of positional informatio
 
 ### Angle Order
 
-When defining a 3D Angle, YSCE expects three pieces of angle information in the following order:
+When defining a 3D Angle, YSCE expects three pieces of angle information in the following order with angular units:
 
 1. Rotation about Vertical Axis (Positive Left)
 2. Rotation about Horizon (Positive Up)
@@ -33,7 +33,7 @@ There are some instances where YSCE requires a 3D vector to be defined. In these
 
 ## In-Line DAT Comments
 
-Many of the DATVARs defined in the stock aircraft DAT files will include a brief end-of-line comment explaining what the variable is used for. YSCE separates these comments from the rest of the DATVAR inputs by the "#" character. Anything after the "#" character in a DAT line is treated as comment.
+Many of the DATVARs defined in the stock aircraft DAT files will include a brief end-of-line comment explaining what the variable is used for. YSCE separates these comments from the rest of the DATVAR inputs by the "#" character. Anything after the "#" character in a DAT line is treated as comment. Some exceptions like the HRDPOINT DATVAR apply, so please review the specific DATVARs for any known issues.
 
 ## Full Line DAT Comments
 
@@ -45,6 +45,9 @@ Any line in the DAT File that beings with "REM" will be treated as a full line c
 The last line in a DAT File should be "AUTOCALC" this is an instruction to YSCE to begin compiling the DATVARs in the Aircraft DAT File and calculating the performance characteristics of the aircraft.
 
 
+<br>
+
+***
 
 # DAT VARs By Category
 
@@ -149,6 +152,11 @@ THRSTREV 0.1
 
 The AFTBURNR DATVAR is a required Aircraft DATVAR for aircraft with jet engines. When set to TRUE, it permits after-burning jet engine operation. When set to FALSE it keeps jet engines to non-after-burning operation. The general practice is to leave this set to FALSE for propeller aircraft.
 
+```
+AFTBURNR FALSE
+AFTBURNR TURE
+```
+
 ### THRAFTBN
 
 The THRAFTBN DATVAR is a required DATVAR for aircraft with after-burning jet engines (AFTBURNR TRUE). This defines the maximum thrust of the Jet Engine when operating at 100% Afterburner at sea level.
@@ -208,6 +216,10 @@ PROPELLR 5000 J/s
 ### PROPVMIN
 
 The PROPVMIN DATVAR is optional for propeller aircraft and should be excluded from DAT Files for jet engine aircraft. This defines the speed at which will change the method for calculating propeller thrust. Below this speed, YSCE will use a static thrust model. Above this speed YSCE will account for the airspeed of the aircraft and how that influences thrust. If not defined, YSCE will assume a default 30 meters per second.
+
+```
+PROPVMIN 30kt
+```
 
 ***
 
@@ -320,6 +332,7 @@ EXCAMERA "VTAIL" 0m 5.1m -20m 0deg 0deg 0deg OUTSIDE
 [1] These can be added to another option, but combined is the same as the CABIN option.
 
 
+
 ### SCRNCNTR
 
 The SCRNCNTR DATVAR is not a required DATVAR for YSCE Aircraft. This DATVAR allows the modder to fix the center point of the screen so that the Instrument Panel or HUD does not shift it. The first value controls the horizontal position of the center and the second controls the vertical.
@@ -349,10 +362,42 @@ The INITZOOM DATVAR is not a required DATVAR for YSCE Aircraft. This DATVAR defi
 INITZOOM 1.7
 ```
 
+### CKPITHUD
+
+To Make HUD available in only one of EXCAMERAs, it can be hidden in the default cockpit view.
+
+```
+CKPITHUD TRUE 
+```
+
+**Editor's Note:** This DATVAR will be updated later
+
+
+### CKPITIST
+
+
+To Make inst panel available in only one of EXCAMERAs, it can be hidden in the default cockpit view.
+```
+CKPITIST FALSE  
+```
+
+**Editor's Note:** This DATVAR will be updated later
+
+### GUNSIGHT
+This is an optional DATVAR which will allow modders to control if the "radar" gunsight is enabled (the default) or disabled.
+Radar gunsight. If GUNSIGHT is not defined, YSCE defaults to the equivalent to "GUNSIGHT TRUE".
+
+![An in-game screenshot of the Radar Gunsight](/YSCEDC/YSCE/blob/master/Documentation/Images/ysce_radar_gunsight.png)
+
+```
+GUNSIGHT FALSE
+GUNSIGHT TRUE
+```
 
 
 
 ***
+<br>
 
 ## Landing & Arresting Gear
 
@@ -433,6 +478,7 @@ GEARHORN TRUE
 
 
 ***
+<br>
 
 ## Smoke
 
@@ -481,6 +527,7 @@ SMOKEOIL 100.0kg
 
 
 ***
+<br>
 
 ## Thrust Vectoring
 
@@ -518,6 +565,7 @@ TRSTDIR1 is an optional DATVAR for YSCE aircraft and is only used when TRSTVCTR 
 ```
 TRSTDIR0 0.0m 1.0m 0.0m 
 ```
+
 ***
 <br>
 
@@ -666,12 +714,13 @@ CTLIFLAP is an optional DATVAR for YSCE aircraft which defines the initial Flap 
 ```
 CTLIFLAP 0.25
 ```
+
 ***
 <br>
 
 ## Weapons
 
-There are a variety of depreciated weapon DATVARs that YSCE still recognizes. They are listed at the end of this page. This section focuses on the current DATVARs that are not for machine guns or turrets. Both turret and machine gun DATVARs are handled in separate sections.
+There are a variety of depreciated weapon DATVARs that YSCE still recognizes. They are listed at the end of this page. This section focuses on the current DATVARs that are not for machine guns or turrets. Both [turrets](#Turrets) and [machine gun](#Machine-Guns) DATVARs are handled in separate sections.
 
 YSCE uses a shorthand notation for the differernt weapons. Refer to the [YSCE Weapons](/YSCEDC/YSCE/wiki/YSCE-Weapons) page for more information. 
 
@@ -693,7 +742,7 @@ NOTE: Duplicate weapon codes on a HRDPOINT defnition does not do anything. If mu
 HRDPOINT 1.0m 1.0m 1.0m B500*3
 ```
 
-Fuel tanks can be added, and custom fuel quantities can be defined for each hardpoint using the following notation:
+Fuel tanks can be added, and custom fuel quantities can be defined for each hardpoint using the following notation. If No fuel quantity value is defined, it will default to 800. Note that the units for this is Kilograms.
 
 ```
 HRDPOINT 1.0m 1.0m 1.0m FUEL&500
@@ -717,14 +766,15 @@ WPNSHAPE is an optional DATVAR in YSCE that allows a custom weapon "skin" to be 
 ```
 WPNSHAPE AIM120 STATIC users/HQPGAC/weapons/aim-120a_static.srf
 WPNSHAPE AIM120 FLYING users/HQPGAC/weapons/aim-120a_flying.srf
+WPNSHAPE [CODE] [STATE] [filepath]
 ```
 
-A common use for these custom shapes is to make the static rocket appear like a rocket pod and the flying rocket look like he actual projectile.
+A common use for these custom shapes is to make the static rocket appear like a rocket pod and the flying rocket look like the actual projectile.
 
 
 ### LMTBYHDP
 
-LMTBYHDP is an optional DATVAR which will limit the number of weapons that can be loaded to the total number of slots available in HRDPOINT definitions. If LMTBYHDP is set to FALSE, then the DATVARs which define the maximum number of a weapon that can be loaded.
+LMTBYHDP is an optional DATVAR which will limit the number of weapons that can be loaded to the total number of slots available in HRDPOINT definitions (the one exception is rockets). When all HRDPOINT slots are filled, no further weapons of that type can be loaded. If LMTBYHDP is set to FALSE, then the DATVARs which define the maximum number of a weapon that can be loaded will control the maximum number of a weapon type allowed to be loaded.
 ```
 LMTBYHDP TRUE
 LMTBYHDP FALSE
@@ -732,7 +782,7 @@ LMTBYHDP FALSE
 
 ### LOADWEPN
 
-LOADWEPN is an optional DATVAR which allows for the aircraft to have a default weapon loadout with the weapons filling the first available HRDPOINT slots. This DATVAR uses the [Weapon Codes](/YSCEDC/YSCE/wiki/YSCE-Weapons#weapon-notation) to indicate which weapons are used.
+LOADWEPN is an optional DATVAR which allows for the aircraft to have a default weapon loadout with the weapons filling the first available HRDPOINT slots. This DATVAR uses the [Weapon Codes](/YSCEDC/YSCE/wiki/YSCE-Weapons#weapon-notation) to indicate which weapons are used. Whether loading weapons or fuel, the first available [HRDPOINT](#HRDPOINT) capable of accepting that weapon type will be loaded.
 
 ```
 LOADWEPN B500 2
@@ -745,7 +795,204 @@ The one difference is with external fuel tanks, where the tanks' fuel load will 
 LOADWEPN FUEL 800
 LOADWEPN FUEL 800
 LOADWEPN FUEL 1000
-``` 
+```
+
+In addition to weapons, LOADWEPN can also be used to add Smoke automatically.
+```
+LOADWEPN SMK 100kg
+```
+
+
+### Alternate Weapon Visibility, Max Number, and Initial Quantities
+
+While [HRDPOINT](#HRDPOINT), [LMTBYHDP](#LMTBYHDP), and [LOADWEPN](#LOADWEPN) are the prefered method to define weapon quantities and visibility, YSCE retains some legacy weapon loading and configuring DATVARs that are broadly categorized into three areas outlined below:
+
+* Initial quantity of a weapon defined, filling the first available HRDPOINT slot suitable for the weapon type.
+* The maximum number of a weapon that can be loaded by the aircraft, even if there are extra HRDPOINTs that could hold them.
+* If the weapon type is invisible across all HRDPOINTs.
+
+
+| Weapon | Init DATVAR | Max # DATVAR | Weapons Visible |
+| --- | :-: | :-: | :-: |
+| AIM9 | INITIAAM | MAXNMAAM | AAMVISIB |
+| AIM9X | INITAAAM | MAXNAAMM  | AAMVISIB |
+| AIM120 | INITAAMM | MAXNAAMM | AAMVISIB |
+| AGM65 | INITIAGM | MAXNMAGM | AGMVISIB | 
+| B250 | INITB250 | MAXNB250 | BOMVISIB  |
+| B500 | INITBOMB | MAXNBOMB | BOMVISIB |
+| B500HD | INITHDBM | MAXNBOMB | BOMVISIB |
+| FLR | - | - | - |
+| IFLR | INITFLR [1] | MAXNMFLR | - |
+| RKT | INITRCKT | MAXNMRKT | RKTVISIB|
+| FUEL | INITFUEL [2]| - | - |
+| GUN | INITIGUN | MAXNMGUN | - |
+
+[1] Defaults to 20 if not defined in the DAT File<br>
+[2] Require individual LOADWEPN FUEL calls for each fuel tank with custom fuel values.
+
+ As shown, not all weapon types have DATVARs for all options and some share DATVARs. This is a function of the advances with the HRDPOINT system, which overtook and repaled the old weapon slot system, which is now depreciated in YSCE.
+
+
+***
+
+<br>
+
+## Turrets
+
+While Turrets could be considered a sub-set of Weapon DATVARs, Turrets are formatted differently and are self-contained. Besides [NMTURRET](#NMTURRET), all of the turret DATVARs can be defined multiple times in total in the DAT File, but only once per Turret definition block.
+
+Turret definitions rely on the turret index number which will appear after the DATVAR but before any DATVAR inputs.
+
+### NMTURRET
+
+This DATVAR defines the total number of turrets that are defined in the DAT File. This is a required DATVAR when turrets are defined in a DAT File. The one point of confusion that may arrise is that Turrets are defined by an index which starts at zero. Therefore the NMTURRET should always be one higher than the index of the last turret.
+```
+NMTURRET 5
+```
+
+### TURRETPO
+
+TURRETPO is a required DATVAR when defining a turret and defines the center position about which the turret will rotate, along with the initial orientation of the object in the DNM file. Information is defined in the following order
+
+* Turret Index number (integer)
+* [Position of the Turret](#Position-Coordinate-Order) 
+* [Angle Orientation of the Turret](#Angle-Order)
+
+```
+TURRETPO 0 0m -0.7m 2.8m 0deg 0deg 0deg
+```
+
+### TURRETPT
+
+TURRETPT is a required DATVAR when defining a turret and specifies the pitch angle properties of the turret in the following order:
+* Minimum pitch angle (most down)
+* Maximum pitch angle (most up)
+* Neutral pitch angle
+
+NOTE: The angles are relative to the angle specified in [TURRETPO](#TURRETPO).
+
+The Neutral angle is used when there are either (a) the turret is being controlled by the computer and no targets are within range or (b) the aircraft spawns in and uses the neutral pitch angle as the default pitch angle on startup.
+
+```
+TURRETPT 0 -40deg 0deg 0deg
+```
+
+### TURRETHD
+
+TURRETHD is a required DATVAR when defining a turret and specifies the heading angle properties of the turret in the following order:
+* Minimum heading angle (most left)
+* Maximum heading angle (most right)
+* Neutral heading angle
+
+NOTE: The angles are relative to the angle specified in [TURRETPO](#TURRETPO).
+
+The Neutral angle is used when there are either (a) the turret is being controlled by the computer and no targets are within range or (b) the aircraft spawns in and uses the neutral heading angle as the default heading angle on startup.
+
+
+```
+TURRETHD 0 -80deg 80deg 0deg 
+```
+
+
+### TURRETAM
+
+TURRETAM is an optional DATVAR when defining a turret and specifies the starting ammunition count of the turret. If the value is set to zero, then the currently loaded machine gun ammunition will be used. If TURRETAM is not specified, YSCE will default to a value of 1000.
+
+```
+TURRETAM 0 3000
+```
+
+### TURRETIV
+
+TURRETIV is an optional DATVAR when defining a turret and specifies the minimum interval between turret firing events. This is most commonly used for simulating larger caliber turrets, but also for missile turrets to simulate the longer reload times. If this DATVAR is not defined, YSCE defaults to the equivalent of "TURRETIV # 0.5sec".
+
+```
+TURRETIV 0 0.5sec
+```
+
+### TURRETRG
+
+
+TURRETRG is an optional DATVAR when defining a turret and specifies the range at which the computer-controlled Turrets will engage an enemy. If this DATVAR is not defined, it will default to 3000m.
+
+
+### TURRETAR
+
+TURRETAR is an optional DATVAR when defining a turret and specifies that the computer-controlled turret can target airborne enemies when within range. If not specified, YSCE defaults to the equivalent of "TURRETAR # FALSE".
+
+```
+TURRETAR 0 FALSE
+TURRETAR 0 TRUE
+```
+
+### TURRETGD
+
+TURRETGD is an optional DATVAR when defining a turret and specifies that the computer-controlled turret can target ground enemies when within range. If not specified, YSCE defaults to the equivalent of "TURRETGD # FALSE".
+
+```
+TURRETGD 0 FALSE
+TURRETGD 0 TRUE
+```
+
+
+### TURRETCT
+
+TURRETCT is a required DATVAR when defining a turret and specifies if the player "PILOT" or computer "GUNNER" will control a turret's angle and firing status.
+
+```
+TURRETCT 0 PILOT
+TURRETCT 0 GUNNER
+```
+
+
+### TURRETNM 
+
+TURRETNM is a required DATVAR if the turret will by synced to a visual model element and move it. TURRETNM is used when a single visual model element will be moved in heading and pitch.
+
+```
+TURRETNM 0 GUN
+TURRETNM 1 GUN_BARREL
+```
+
+### TURRETNP 
+TURRETNM is a required DATVAR if the turret will by synced to a visual model element and move only in pitch. This is often combined with [TURRETNH](#TURRETNH) to achieve a synchronized movement.
+```
+TURRETNM 0 GUN_BARREL
+```
+
+
+### TURRETNH
+TURRETNM is a required DATVAR if the turret will by synced to a visual model element and move only in heading. This is often combined with [TURRETNP](#TURRETNP) to achieve a synchronized movement.
+```
+TURRETNM 0 GUN_BASE
+```
+
+### Putting the Turrets Together
+
+Because turrets are unlike just about all other DATVARs, here is an example of how an airplane with two turrets might define the turrets in the DAT File.
+
+```
+NMTURRET 2
+TURRETPO 0 0m 1.82m 10.91m 0deg 0deg 0deg    # TURRETID x y z h p b
+TURRETPT 0 0deg 90deg 0deg                   # TURRETID MinPitch MaxPitch NeutralPitch
+TURRETHD 0 -180deg 180deg 0deg               # TURRETID MinHdg MaxHdg NeutralHdg
+TURRETAM 0 5000                              # TURRETID Ammo
+TURRETIV 0 0.2sec                            # TURRETID ShootingInterval
+TURRETNM 0 TURRET1                           # TURRETID DNM Node Name
+TURRETAR 0                                   # TURRETID Turret is Anti Air Capable
+TURRETCT 0 GUNNER                            # TURRETID Controlled by PILOT or GUNNER
+TURRETRG 0 1500m                             # TURRETID Range
+
+TURRETPO 1 0m -1.67m 10.46m 0deg 0deg 0deg   # TURRETID x y z h p b
+TURRETPT 1 -90deg 0deg 0deg                  # TURRETID MinPitch MaxPitch NeutralPitch
+TURRETHD 1 -180deg 180deg 0deg               # TURRETID MinHdg MaxHdg NeutralHdg
+TURRETAM 1 5000                              # TURRETID Ammo
+TURRETIV 1 0.2sec                            # TURRETID ShootingInterval
+TURRETNM 1 TURRET2                           # TURRETID DNM Node Name
+TURRETAR 1                                   # TURRETID Turret is Anti Air Capable
+TURRETCT 1 GUNNER                            # TURRETID Controlled by PILOT or GUNNER
+TURRETRG 1 1500m                             # TURRETID Range
+```
 
 
 ***
