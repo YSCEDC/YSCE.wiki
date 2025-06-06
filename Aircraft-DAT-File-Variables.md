@@ -1072,3 +1072,10 @@ This table provides a summary of the YSCE Aircraft DATVARs and their expected da
 YSFlight evolved over nearly 2 decades of development. As such [Captain YS](https://github.com/captainys) found different and sometimes better ways to acomplish the same thing, leading to some DATVARs no longer being the YSFlight & YSCE Community standard. You may see these DATVARs in various older DAT Files, but they should not be used for YSCE.
 
 **Editor Note:** This section is still being developed.
+
+## Depreciated Weapon DATVARs
+
+* AAMSLOT_
+* AGMSLOT_
+* BOMBSLOT
+* RKTSLOT_
