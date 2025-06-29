@@ -994,6 +994,154 @@ TURRETCT 1 GUNNER                            # TURRETID Controlled by PILOT or G
 TURRETRG 1 1500m                             # TURRETID Range
 ```
 
+***
+
+<br>
+
+## Aerodynamic DATVARs
+
+YSCE uses several DATVARs to define critical angles and speeds that control the Lift and Drag characteristics of the aircraft. To learn how these DATVARs will influence performance, refer to the [Physics](/YSCEDC/YSCE/wiki/Physics) page.
+
+### CRITAOAP
+
+CRITAOAP is a required DATVAR and defines the positive angle of attack (nose above velocity vector) at which the aircraft will transition to the positive post-stall regieme. When designing a DAT File, it is important to note that if [MXIPTAOA](#MXIPTAOA) is greater than CRITAOAP, then it will be possible to immediately enter a stall just by inputting maximum pitch-up control commands.
+
+```
+CRITAOAP 25deg
+```
+
+### CRITAOAM
+
+CRITAOAM is a required DATVAR and defines the negative angle of attack (nose below the velocity vector) at which the aircraft will transition to the negative post-stall regieme. CRITAOAM must be less than [CRITAOAP](#CRITAOAP). When designing a DAT File, it is important to note that if [MXIPTAOA](#MXIPTAOA) is greater than the absolute value of CRITAOAM, then it will be possible to immediately enter a stall just by inputting maximum pitch-down control commands.
+
+```
+CRITAOAM -10deg
+```
+
+### FLATCLR2
+
+FLATCLR2 is an optional DATVAR and defines the portion of the Lift Coefficient Curve in the negative post-stall regieme between [CRITAOAM](#CRITAOAM) and when the Lift Coefficient decays to zero. In this region the lift coefficint retains the same value as calculated for CRITAOAM. Refer to the YSCE Physics Wiki Page [Lift Coefficient](/YSCEDC/YSCE/wiki/Physics#lift-coefficient) definition. If FLATCLR2 is not defined, YSCE will use the equivalent of "FLATCLR2 0deg".
+
+```
+FLATCLR2 3deg
+```
+
+### FLATCLR1
+
+FLATCLR1 is an optional DATVAR and defines the portion of the Lift Coefficient Curve in the positive post-stall regieme between [CRITAOAP](#CRITAOAP) and when the Lift Coefficient decays to zero. In this region the lift coefficint retains the same value as calculated for CRITAOAP. Refer to the YSCE Physics Wiki Page [Lift Coefficient](/YSCEDC/YSCE/wiki/Physics#lift-coefficient) definition. If FLATCLR1 is not defined, YSCE will use the equivalent of "FLATCLR1 0deg".
+
+```
+FLATCLR1 3deg
+```
+
+### CLDECAY2
+
+CLDECAY2 is an optional DATVAR that defines the portion of the Lift Coefficient Curve in the negative post-stall regieme at angles of attack below the [FLATCLR2](#FLATCLR2) region. In this region the lift coefficint linearly decays to zero. Refer to the YSCE Physics Wiki Page [Lift Coefficient](/YSCEDC/YSCE/wiki/Physics#lift-coefficient) definition. If CLDECAY2 is not defined, YSCE will use the equivalent of "CLDECAY2 0deg".
+
+```
+CLDECAY2 10deg
+```
+
+### CLDECAY1
+
+CLDECAY1 is an optional DATVAR that defines the portion of the Lift Coefficient Curve in the negative post-stall regieme at angles of attack below the [FLATCLR1](#FLATCLR1) region. In this region the lift coefficint linearly decays to zero. Refer to the YSCE Physics Wiki Page [Lift Coefficient](/YSCEDC/YSCE/wiki/Physics#lift-coefficient) definition. If CLDECAY1 is not defined, YSCE will use the equivalent of "CLDECAY1 0deg".
+
+```
+CLDECAY1 15deg
+```
+
+### MAXCDAOA
+
+MAXCDAOA is an optioanl DATVAR that defines the Angle of Attack at which maximum drag coefficient is reached. Beyond this Angle of Attack, the drag coefficient does not increase as a function of Angle of Attack. If MAXCDAOA is not defined in a DAT File, YSCE will use the equivalent of "MAXCDAOA 45deg". 
+
+```
+MAXCDAOA 35deg
+```
+
+
+### WINGAREA
+
+WINGAREA is an optional DATVAR in YSCE and is used in a number of equations to define the aerodynamic properties. However, the affect is canceled out, so that as long as a non-zero WINGAREA value is defined in the DAT File, it will have no affect on aircraft performance. Legacy YSFlight versions would crash if WINGAREA was not defined. If WINGAREA is not defined in a DAT File, YSCE will use the equivalent of "WINAREA 1m^2"
+
+```
+WINGAREA 25m^2
+WINGAREA 100000in^2
+```
+
+### CRITSPED
+
+CRITSPED is an optional DATVAR which is used to simulate transonic and supersonic drag. It should be between [REFVCRUS](#REFVCRUS) and [MAXSPEED](#MAXSPEED). Should CRITSPED be faster than MAXSPEED, an error will be generated. If CRITSPED is not defined in a DAT File, YSCE will calulate CRITSPED as the following: 
+
+$$REFVCRUS + (MAXSPEED - REFVCRUS) * 0.3 + 1.0$$
+
+```
+CRITSPED 500kt
+```
+
+### MAXSPEED
+
+MAXSPEED is a required DATVAR which defines the theoretical maximum speed of an aircraft. It must be faster than both [REFVCRUS](#REFVCRUS) and [CRITSPED](#CRITSPED).
+
+```
+MAXSPEED 1.4MACH
+```
+
+### REFVCRUS
+
+REFVCRUS is a required DATVAR and one of three DATVARs which defines the reference cruise conditions used to calculate lift and drag coefficient curves. REFVCRUS represents the speed at which the aircraft will fly at zero angle of attack at the "cruise" condition.
+
+```
+REFVCRUS 0.7MACH
+```
+
+### REFACRUS
+
+REFACRUS is a required DATVAR and one of three DATVARs which define the reference cruise conditions used to calculate lift and drag coefficient curves. REFACRUS represents that altitude of the "cruise" conditions.
+
+```
+REFACRUS 35000ft
+```
+
+### REFTCRUS
+
+REFTCRUS is an optional DATVAR and one of three DATVARs which define the reference cruise conditions used to calculate lift and drag coefficients. REFTCRUS represents the throttle position required to maintain non-accelerating level flight at REFACRUS while flying at REFVCRUS. If REFTCRUS is not defined in the DAT File, YSCE will use the equivalent of "REFTCRUS 1.0".
+
+```
+REFTCRUS 1.1
+REFTCRUS 0.5
+```
+
+### REFVLAND
+
+REFVLAND is a required DATVAR and one of four DATVARs which define the reference landing conditions used to calculate lift and drag coefficients. REFVLAND represents the speed at which the aircraft is designed to land at.
+
+```
+REFVLAND 136kt
+```
+
+### REFAOALD
+
+REFAOALD is a required DATVAR and one of four DATVARs which define the reference landing conditions used to calculate lift and drag coefficients. REFAOALD represents the angle of attack at which the aircraft is designed to land at.
+
+```
+REFAOALD 10deg
+```
+
+### REFLNRWY
+
+REFLNRWY is a required DATVAR and one of four DATVARs which define the reference landing conditions used to calculate lift and drag coefficients. REFLNRWY represents the distance the aircraft is designed to stop in.
+
+```
+REFLNRWY 1500m
+```
+
+### REFTHRLD
+
+REFTHRLD is a required DATVAR and one of four DATVARs which define the reference landing conditions used to calculate lift and drag coefficients. REFTHRLD represents the throttle required to fly at the conditions defined by [REFVLAND](REFVLAND) and [REFAOALD](REFAOALD).
+
+```
+REFTHRLD 0.7
+```
 
 ***
 
