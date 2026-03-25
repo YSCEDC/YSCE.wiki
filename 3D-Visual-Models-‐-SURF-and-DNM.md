@@ -71,6 +71,14 @@ E
 The last line of the Face Definition section is always a single-character line "E"
 
 ### YSCE Face Properties
-When SRFs are embedded inside a DNM, the Face Property section will follow the Face Definition block.
+When SRFs are embedded inside a DNM, the Face Property section will follow the Face Definition block. There are several codes that have been retired, but still valid inputs to YSCE.
+
+| Code | Format | Meaning |
+| --- | --- | --- |
+| GE | GE GROUPID FACEID FACEID, etc. with up to 32 face IDs per group | TBD on meaning | 
+| GF | GF GROUPID FACEID FACEID, etc | TBD on meaning | 
+| ZA | ZA FACEID VALUE FACEID VALUE... Up to 10 face / value elements per line. | The transparency or Alpha of a face with reverse scale from when defined in the Face Color line. 0 = Opaque, 255 = clear | 
+| ZL | ZL FACEID FACEID FACEID ... Up to 10 face ids per line. | Sets the face as a light source and makes little round lights appear in-game. |
+| ZZ | ZZ FACEID FACEID FACEID | Hides faces in CPU-rendered executable from YSFlight 2012 and earlier (no current function) |
 
 <b>This section Under Construction</b>
