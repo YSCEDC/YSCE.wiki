@@ -128,7 +128,7 @@ This section covers the DATVARs common between Jet and Propeller engines. The tw
 
 ### FUELMILI
 
-The FUELMILI DATVAR is a required DATVAR for all aircraft. This defines the maximum fuel consumption (weight per second) when the jet engine is operating at 100% throttle without afterburner. For propeller aircraft this defines the maixmum fuel consumption (weight per second) when the propeller engine is operating at 100% throttle.
+The FUELMILI DATVAR is a required DATVAR for all aircraft. This defines the maximum fuel consumption (weight per second) when the jet engine is operating at 100% throttle without afterburner. For propeller aircraft this defines the maximum fuel consumption (weight per second) when the propeller engine is operating at 100% throttle.
 
 
 ```
@@ -1153,40 +1153,40 @@ This table provides a summary of the YSCE Aircraft DATVARs and their expected da
 
 | DAT Variable | Data Type | Definition / Purpose | Unit Type(s) | Required? | Category | 
 | ------------ | ---| ---------- | --------------- | --------------- | ---- |
-|IDENTIFY | String | The name of the aircraft as it should be displayed in YSCE | N/A | Yes | Admin | 
-| SUBSTANM | String | The name of the aircraft that should be rendered in place of this aircraft if the user does not have it installed. | N/A | Recommended | Admin | 
-| CATEGORY | String | Provides basic sorting and similar performance matching for simulations and Autopilot performance buckets | N/A | Yes | Admin | 
-| AIRCLASS | String | Unlocks helicopter-unique performance and handling. | N/A | Yes (Helicopters) | Admin | 
+|[IDENTIFY](#IDENTIFY) | String | The name of the aircraft as it should be displayed in YSCE | N/A | Yes | [Admin](#administrative-datvars) | 
+| [SUBSTANM](#SUBSTNAM) | String | The name of the aircraft that should be rendered in place of this aircraft if the user does not have it installed. | N/A | Recommended | [Admin](#administrative-datvars) | 
+| [CATEGORY](#CATEGORY) | String | Provides basic sorting and similar performance matching for simulations and Autopilot performance buckets | N/A | Yes | [Admin](#administrative-datvars) | 
+| [AIRCLASS](#AIRCLASS) | String | Unlocks helicopter-unique performance and handling. | N/A | Yes (Helicopters) | [Admin](#administrative-datvars) | 
  | --- | --- | --- | --- | --- | --- |
-| FUELMILI | Float | The fuel consumption (weight per second) of a propeller or jet engine when operating at 100% throttle without afterburner.  | Weight | Yes | Engine | 
-| THRSTREV | Float | The percentage of the engine's thrust that can be produced in reverse | N/A | No | Engine | 
-| AFTBURNR | Boolean | Indication if the aircraft has an after-burning jet engine | N/A | Yes (Afterburner) | Engine | 
-| THRAFTBN | Float | The maximum thrust of a jet engine when the afterburner is engaged at 100% throttle at sea level. Requires AFTBURNR TRUE. | Weight | Yes  (Afterburner) | Engine |
-| THRMILIT | Float | The maximum thrust of a jet engine when operation 100% throttle without the afterburner engaged at seal level. | Weight | Yes (Jets) | Engine | 
-| FUELABRN | Float | The fuel consumption (weight per second) of a jet engine when operating with the afterburner engaged at any throttle setting | Weight | Yes (Afterburner) | Engine | 
-| PROPEFCY | Float | The percent efficiency (decimal) of a propeller engine's propeller | N/A | Recommended  (Propeller) | Engine | 
-| PROPELLR | Float | The power of a propeller engine | Power | Yes (Propellers) | Engine | 
-| PROPVMIN | Float | The speed above which static propeller thrust calculation is disabled | Speed | Recommended (Propeller) | Engine | 
+| [FUELMILI](#FUELMILI) | Float | The fuel consumption (weight per second) of a propeller or jet engine when operating at 100% throttle without afterburner.  | Weight | Yes | [Engine](#Engine-DATVARs) | 
+| [THRSTREV](#THRSTREV) | Float | The percentage of the engine's thrust that can be produced in reverse | N/A | No | [Engine](#Engine-DATVARs) | 
+| [AFTBURNR](#AFTBURNR) | Boolean | Indication if the aircraft has an after-burning jet engine | N/A | Yes (Afterburner) | [Jet Engine](#Jet-Engine-DATVARs) | 
+| [THRAFTBN](#THRAFTBN) | Float | The maximum thrust of a jet engine when the afterburner is engaged at 100% throttle at sea level. Requires AFTBURNR TRUE. | Weight | Yes  (Afterburner) | [Jet Engine](#Jet-Engine-DATVARs) |
+| [THRMILIT](#THRMILIT) | Float | The maximum thrust of a jet engine when operation 100% throttle without the afterburner engaged at seal level. | Weight | Yes (Jets) | [Jet Engine](#Jet-Engine-DATVARs) | 
+| [FUELABRN](#FUELABRN) | Float | The fuel consumption (weight per second) of a jet engine when operating with the afterburner engaged at any throttle setting | Weight | Yes (Afterburner) | [Jet Engine](#Jet-Engine-DATVARs) | 
+| [PROPEFCY](#PROPEFCY) | Float | The percent efficiency (decimal) of a propeller engine's propeller | N/A | Recommended  (Propeller) | [Propeller Engine](#propeller-datvars) | 
+| [PROPELLR](#PROPELLR) | Float | The power of a propeller engine | Power | Yes (Propellers) | [Propeller Engine](#propeller-datvars) | 
+| [PROPVMIN](#PROPVMIN) | Float | The speed above which static propeller thrust calculation is disabled | Speed | Recommended (Propeller) | [Propeller Engine](#propeller-datvars) | 
  | --- | --- | --- | --- | --- | --- |
-| COCKPITP | Float | The position of the cockpit F1 View point | Length | Yes | Cockpit | 
-| COCKPITA | Float | The neutral view direction of the Cockpit F1 View Point | Angle | No | Cockpit |
-| INSTPANL | String | If an instrument panel should be displayed in place of the HUD and the filepath to a custom instrument panel. | N/A | No | Cockpit | 
-| ISPNLPOS | Float | The position of the instrument panel relative to the COCKPITP coordinates. | Length | No | Cockpit | 
-| ISPNLSCL | Float | Controls the scale of the instrument panel | N/A | No | Cockpit | 
-| ISPNLATT | Float | Controls the rotational attitude of the instrument panel | Angle  | No | Cockpit | 
-| ISPNLHUD | Boolean | Allows both HUD and instrument panel | N/A  | No | Cockpit | 
-| EXCAMERA | String<br>Float<br>Tag | Provides additional fixed viewpoints the player can cycle through by pressing F1. | Length<br>Angle | No | Cockpit | 
-| SCRNCNTR | Float | Controls where the view point is relative to the screen.  | N/A  | No | Cockpit | 
-| LOOKOFST | Float | Modifies the F7 and F8 view points | Length | No | Cockpit | 
-| INITZOOM | Float | Defines the initial zoom level | N/A | No | Cockpit |
+| [COCKPITP](#COCKPITP) | Float | The position of the cockpit F1 View point | Length | Yes | [Cockpit](#Cockpit-DATVARs) | 
+| [COCKPITA](#COCKPITA) | Float | The neutral view direction of the Cockpit F1 View Point | Angle | No | [Cockpit](#Cockpit-DATVARs) |
+| [INSTPANL](#INSTPANL) | String | If an instrument panel should be displayed in place of the HUD and the filepath to a custom instrument panel. | N/A | No | [Cockpit](#Cockpit-DATVARs) | 
+| [ISPNLPOS](#ISPNLPOS) | Float | The position of the instrument panel relative to the COCKPITP coordinates. | Length | No | [Cockpit](#Cockpit-DATVARs) | 
+| [ISPNLSCL](#ISPNLSCL) | Float | Controls the scale of the instrument panel | N/A | No | [Cockpit](#Cockpit-DATVARs) | 
+| [ISPNLATT](#ISPNLATT) | Float | Controls the rotational attitude of the instrument panel | Angle  | No | [Cockpit](#Cockpit-DATVARs) | 
+| [ISPNLHUD](#ISPNLHUD) | Boolean | Allows both HUD and instrument panel | N/A  | No | [Cockpit](#Cockpit-DATVARs) | 
+| [EXCAMERA](#EXCAMERA) | String<br>Float<br>Tag | Provides additional fixed viewpoints the player can cycle through by pressing F1. | Length<br>Angle | No | [Cockpit](#Cockpit-DATVARs) | 
+| [SCRNCNTR](#SCRNCNTR) | Float | Controls where the view point is relative to the screen.  | N/A  | No | [Cockpit](#Cockpit-DATVARs) | 
+| [LOOKOFST](#LOOKOFST) | Float | Modifies the F7 and F8 view points | Length | No | [Cockpit](#Cockpit-DATVARs) | 
+| [INITZOOM](#INITZOOM) | Float | Defines the initial zoom level | N/A | No | [Cockpit](#Cockpit-DATVARs) |
  | --- | --- | --- | --- | --- | --- |
-| LEFTGEAR | Float | Location of Left Landing Gear | Length | No | Landing Gear |
-| RIGHGEAR | Float | Location of Right Landing Gear | Length | No | Landing Gear |
-| WHELGEAR | Float | Location of Nose/Tail Wheel | Length | No | Landing Gear |
-| ARRESTER | Float | Location of Arresting Hook Point | Length | No | Landing  Gear |
-| RETRGEAR | Boolean | Indication if the Aircraft's landing gear are retractable | N/A | No | Landing Gear |
-| CDBYGEAR | float | The change to the Aircraft's Drag Coefficient by extending the landing gear | N/A | No | Landing Gear |
-| GEARHORN | Boolean | Suppresses the audio que that the landing gear are not extended when in a landing configuration | N/A | No | Landing Gear |
+| LEFTGEAR | Float | Location of Left Landing Gear | Length | No | [Landing Gear](#landing--arresting-gear) |
+| RIGHGEAR | Float | Location of Right Landing Gear | Length | No | [Landing Gear](#landing--arresting-gear) |
+| WHELGEAR | Float | Location of Nose/Tail Wheel | Length | No | [Landing Gear](#landing--arresting-gear) |
+| ARRESTER | Float | Location of Arresting Hook Point | Length | No | [Landing Gear](#landing--arresting-gear) |
+| RETRGEAR | Boolean | Indication if the Aircraft's landing gear are retractable | N/A | No | [Landing Gear](#landing--arresting-gear) |
+| CDBYGEAR | float | The change to the Aircraft's Drag Coefficient by extending the landing gear | N/A | No | [Landing Gear](#landing--arresting-gear) |
+| GEARHORN | Boolean | Suppresses the audio que that the landing gear are not extended when in a landing configuration | N/A | No | [Landing Gear](#landing--arresting-gear) |
  | --- | --- | --- | --- | --- | --- |
 | SMOKEGEN | Float | Location of Smoke Generator | Length | No | Smoke |
 | SMOKECOL | Integer<br>String | Default color of smoke generator(s) | N/A | No | Smoke | 
