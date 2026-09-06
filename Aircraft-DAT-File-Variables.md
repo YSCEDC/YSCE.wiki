@@ -46,12 +46,15 @@ The last line in a DAT File should be "AUTOCALC" this is an instruction to YSCE 
 
 
 <br>
-
-***
+<br>
 
 # DAT VARs By Category
 
 This page organizes DATVARs into different categories based broadly speaking what the DATVAR is used for. 
+
+<br>
+<br>
+
 
 ## Administrative DATVARs
 
@@ -117,7 +120,8 @@ AIRCLASS AIRPLANE
 AIRCLASS HELICOPTER
 ```
 
-***
+<br>
+<br>
 
 
 
@@ -144,7 +148,8 @@ The THRSTREV is optional for all aircraft. This defines the percentage of the en
 ```
 THRSTREV 0.1
 ```
-
+<br>
+<br>
 
 ## Jet Engine DATVARs
 
@@ -187,6 +192,16 @@ FUELABRN 10lb
 ```
 
 
+### CTLABRNR
+An optional DATVAR that provides YSCE control over the Afterburner of an Afterburning jet engine. If not defined, YSCE will use the equivalent of "CTLABRNR FALSE".
+
+```
+CTLABRNR TRUE
+CTLABRNR FALSE
+```
+
+<br>
+<br>
 
 ## Propeller DATVARs
 
@@ -211,8 +226,6 @@ PROPELLR 15000.0HP
 PROPELLR 5000 J/s
 ```
 
-
-
 ### PROPVMIN
 
 The PROPVMIN DATVAR is optional for propeller aircraft and should be excluded from DAT Files for jet engine aircraft. This defines the speed at which will change the method for calculating propeller thrust. Below this speed, YSCE will use a static thrust model. Above this speed YSCE will account for the airspeed of the aircraft and how that influences thrust. If not defined, YSCE will assume a default 30 meters per second.
@@ -221,7 +234,8 @@ The PROPVMIN DATVAR is optional for propeller aircraft and should be excluded fr
 PROPVMIN 30kt
 ```
 
-***
+<br>
+<br>
 
 ## Cockpit DATVARs
 
@@ -396,7 +410,7 @@ GUNSIGHT TRUE
 
 
 
-***
+<br>
 <br>
 
 ## Landing & Arresting Gear
@@ -441,13 +455,13 @@ ARRESTER  0.0m -1.70m -5.57m
 
 ### TIREFRIC
 
-The TIREFRIC DATVAR is an optoinal variable for all YSCE aircraft. This defines the [Coefficient of Friction](https://simple.wikipedia.org/wiki/Coefficient_of_friction) of the wheels which influences how much drag the wheels creates while on the ground when the brakes are not on. This is then combined with the aerodynamic drag to determine how fast the aircraft will slow down. If not defined, YSCE will use the equivalent of "TIREFRIC 0.0".
+The TIREFRIC DATVAR is an optoinal variable for all YSCE aircraft. This defines the [Coefficient of Friction](https://simple.wikipedia.org/wiki/Coefficient_of_friction) of the wheels which influences how much drag the wheels creates while on the ground when the brakes are not on. This is then combined with the aerodynamic drag to determine how fast the aircraft will slow down. If not defined, YSCE will use the equivalent of "TIREFRIC 0.0", which means there is no extra drag from the tires rotating. 
 
 ```
 TIREFRIC 0.09
 ```
 
-### RETRGEAR - TBD if we want it in this section
+### RETRGEAR
 
 RETRGEAR is an optional DATVAR which tells YSCE if the aircraft's landing gear are retractable. If not defined in the DAT File, YSCE defaults to the equivalent of "RETRGEAR TRUE".
 
@@ -457,7 +471,7 @@ RETRGEAR TRUE
 ```
 
 
-### CDBYGEAR - TBD if we want it in this section
+### CDBYGEAR
 
 CDBYGEAR is an optional DATVAR which tells YSCE how much the aircraft's [Drag Coefficient](https://en.wikipedia.org/wiki/Drag_coefficient) is changed by deploying the landing gear. When the landing gear is retracted, the aircraft's Drag Coefficient is reduced. If CDBYGEAR is not defined in a DAT File, YSCE will default to the equivalent of "CDYBYGEAR 0.0".
 
@@ -466,7 +480,7 @@ CDBYGEAR 0.5
 ```
 
 
-### GEARHORN - TBD if we want it in this section
+### GEARHORN
 
 GEARHORN is an optional DATVAR which will enable YSCE to sound a "gear not down" alert in the aircraft is descending, below 500ft, with the gear not down, slow near the landing speed, and with flaps down as if intending to land. If you are creating an acrobatic Aircraft, you may consider setting this to FALSE in order to reduce the number of distractions while performing low-altitude aerobatics. If GEARHORN is not defined in the DAT File, YSCE will default to the equivalent of "GEARHORN TRUE"
 
@@ -475,9 +489,28 @@ GEARHORN FALSE
 GEARHORN TRUE
 ```
 
+### CTLBRAKE
+CTLBRAKE is an optional DATVAR which will enable control over the brakes of the aircraft. If it is not defined, YSCE will default to the equivalent of "CTLBRAKE 0.0", which means no control.
+
+```
+CTLBRAKE 1.0
+CTLBRAKE 0.0
+CTLBRAKE TRUE
+CTLBRAKE FALSE
+```
+
+### CTLLDGEA
+CTLLDGEA is an optional DATVAR which will enable control over the landing gear retraction . If it is not defined, YSCE will default to the equivalent of "CTLLDGEA 0.0", which means no control.
+
+```
+CTLLDGEA TRUE 
+CTLLDGEA FALSE
+```
 
 
-***
+
+
+<br>
 <br>
 
 ## Smoke
@@ -526,7 +559,7 @@ SMOKEOIL 100.0kg
 ```
 
 
-***
+<br>
 <br>
 
 ## Thrust Vectoring
@@ -566,12 +599,12 @@ TRSTDIR1 is an optional DATVAR for YSCE aircraft and is only used when TRSTVCTR 
 TRSTDIR0 0.0m 1.0m 0.0m 
 ```
 
-***
+<br>
 <br>
 
 ## Variable Geometry Wing
 
-YSFlight and YSCE have the option for Variable Geometry Wings (VGW), like the [F-14](https://en.wikipedia.org/wiki/Grumman_F-14_Tomcat) or [Tu-160](https://en.wikipedia.org/wiki/Tupolev_Tu-160). If the aircraft visual model (.dnm file) is properly animated, then certain components will move with the VGW specifications in the DAT File.
+YSFlight and YSCE have the option for Variable Geometry Wings (VGW), like the [F-14](https://en.wikipedia.org/wiki/Grumman_F-14_Tomcat) or [Tu-160](https://en.wikipedia.org/wiki/Tupolev_Tu-160). If the aircraft visual model (.dnm file) is properly animated, then certain components will move with the VGW specifications in the DAT File. Refer to the [Physics page](/YSCEDC/YSCE/wiki/Physics#variable-geometry) for more information about how YSCE processed VGW.
 
 ### VARGEOMW
 
@@ -664,7 +697,7 @@ CLVARGEO is an optional DATVAR for YSCE Aircraft which defines the change in the
 CDVARGEO 1.2
 ```
 
-***
+<br>
 <br>
 
 
@@ -715,7 +748,7 @@ CTLIFLAP is an optional DATVAR for YSCE aircraft which defines the initial Flap 
 CTLIFLAP 0.25
 ```
 
-***
+<br>
 <br>
 
 ## Weapons
@@ -802,39 +835,66 @@ In addition to weapons, LOADWEPN can also be used to add Smoke automatically.
 LOADWEPN SMK 100kg
 ```
 
+### BOMINBAY
 
-### Alternate Weapon Visibility, Max Number, and Initial Quantities
+BOMINBAY is an optional DATVAR which allows for $INTERNAL [HRDPOINT](#HRDPOINT) definitions to be blocked by a closed Bomb Bay. If not defined in the DAT File, YSCE uses the equivalent to "BOMINBAY FALSE".
 
-While [HRDPOINT](#HRDPOINT), [LMTBYHDP](#LMTBYHDP), and [LOADWEPN](#LOADWEPN) are the prefered method to define weapon quantities and visibility, YSCE retains some legacy weapon loading and configuring DATVARs that are broadly categorized into three areas outlined below:
+```
+BOMINBAY TRUE
+```
 
-* Initial quantity of a weapon defined, filling the first available HRDPOINT slot suitable for the weapon type.
-* The maximum number of a weapon that can be loaded by the aircraft, even if there are extra HRDPOINTs that could hold them.
-* If the weapon type is invisible across all HRDPOINTs.
+### Trigger Order
 
+In YSCE, you can define the order in which weapons are selectable. Up to 4 can be defined.
 
-| Weapon | Init DATVAR | Max # DATVAR | Weapons Visible |
-| --- | :-: | :-: | :-: |
-| AIM9 | INITIAAM | MAXNMAAM | AAMVISIB |
-| AIM9X | INITAAAM | MAXNAAMM  | AAMVISIB |
-| AIM120 | INITAAMM | MAXNAAMM | AAMVISIB |
-| AGM65 | INITIAGM | MAXNMAGM | AGMVISIB | 
-| B250 | INITB250 | MAXNB250 | BOMVISIB  |
-| B500 | INITBOMB | MAXNBOMB | BOMVISIB |
-| B500HD | INITHDBM | MAXNBOMB | BOMVISIB |
-| FLR | - | - | - |
-| IFLR | INITFLR [1] | MAXNMFLR | - |
-| RKT | INITRCKT | MAXNMRKT | RKTVISIB|
-| FUEL | INITFUEL [2]| - | - |
-| GUN | INITIGUN | MAXNMGUN | - |
-
-[1] Defaults to 20 if not defined in the DAT File<br>
-[2] Require individual LOADWEPN FUEL calls for each fuel tank with custom fuel values.
-
- As shown, not all weapon types have DATVARs for all options and some share DATVARs. This is a function of the advances with the HRDPOINT system, which overtook and repaled the old weapon slot system, which is now depreciated in YSCE.
+```
+TRIGGER1 GUN
+TRIGGER2 AGM
+TRIGGER3 AAM
+TRIGGER4 RKT
+```
 
 
-***
+### GUNPOWER
 
+This optional DATVAR controls how much damage a Machine Gun will do when it hits a target. If not defined, YSCE will use the equivalent of "GUNPOWER 1".
+
+```
+GUNPOWER 1
+GUNPOWER 0
+GUNPOWER 5
+```
+
+
+
+### GUNINTVL
+
+This optional DATVAR controls the time, in seconds, between each Machine Gun firing. If not defined, YSCE will default to the equivalent of "GUNINTVL 0.075".
+
+```
+GUNINTVL 0.01
+```
+
+
+### GUNDIREC
+
+This optional DATVAR controls what direction all the machine guns will point. If not defined, YSCE will utilize the equivalent of "GUNDIREC 0.0m 0.0m 1.0m". The total length of the vector this defines is not critical as YSCE will normalize it to a unit vector.
+
+```
+GUNDIREC 0.0m 0.5m 0.0m
+```
+
+
+### WEAPONCH
+THis optioanl DATVAR allows an aircraft to have a specific weapon channel pre-selected. If not defined, YSCE will use the equivalent of "WEAPONCH GUN".
+
+```
+WEAPONCH AAM
+WEAPONCH AGM
+```
+
+
+<br>
 <br>
 
 ## Turrets
@@ -994,8 +1054,9 @@ TURRETCT 1 GUNNER                            # TURRETID Controlled by PILOT or G
 TURRETRG 1 1500m                             # TURRETID Range
 ```
 
-***
 
+
+<br>
 <br>
 
 ## Aerodynamic DATVARs
@@ -1070,7 +1131,7 @@ WINGAREA 100000in^2
 
 ### CRITSPED
 
-CRITSPED is an optional DATVAR which is used to simulate transonic and supersonic drag. It should be between [REFVCRUS](#REFVCRUS) and [MAXSPEED](#MAXSPEED). Should CRITSPED be faster than MAXSPEED, an error will be generated. If CRITSPED is not defined in a DAT File, YSCE will calulate CRITSPED as the following: 
+CRITSPED is an optional DATVAR which is used to simulate transonic and supersonic drag. It should be between [REFVCRUS](#REFVCRUS) and [MAXSPEED](#MAXSPEED). Should CRITSPED be faster than MAXSPEED, an error will be generated every time the aircraft is loaded and can cause issues on a server as well. If CRITSPED is not defined in a DAT File, YSCE will calulate CRITSPED as the following equation: 
 
 $$REFVCRUS + (MAXSPEED - REFVCRUS) * 0.3 + 1.0$$
 
@@ -1104,7 +1165,7 @@ REFACRUS 35000ft
 
 ### REFTCRUS
 
-REFTCRUS is an optional DATVAR and one of three DATVARs which define the reference cruise conditions used to calculate lift and drag coefficients. REFTCRUS represents the throttle position required to maintain non-accelerating level flight at REFACRUS while flying at REFVCRUS. If REFTCRUS is not defined in the DAT File, YSCE will use the equivalent of "REFTCRUS 1.0".
+REFTCRUS is an optional DATVAR and one of three DATVARs which define the reference cruise conditions used to calculate lift and drag coefficients. REFTCRUS represents the throttle position required to maintain non-accelerating level flight at [REFACRUS](#refacrus) while flying at speed [REFVCRUS](#refvcrus). If REFTCRUS is not defined in the DAT File, YSCE will use the equivalent of "REFTCRUS 1.0".
 
 ```
 REFTCRUS 1.1
@@ -1143,7 +1204,160 @@ REFTHRLD is a required DATVAR and one of four DATVARs which define the reference
 REFTHRLD 0.7
 ```
 
-***
+
+
+
+
+<br>
+<br>
+
+## Radar Cross Section
+In YSCE, the radar cross section of an aircraft controls how close another aircraft or ground object needs to be in order to obtain a target lock and firing solution. For a more detailed breakdown of how RCS is calculated, its effects and contributing factors, see the [RCS section of the Physics Page](https://github.com/YSCEDC/YSCE/wiki/Physics#radar-cross-section).
+
+
+### RADARCRS
+
+RADARCRS is an optional DATVAR and defines the base level RCS of an aircraft. If RADARCRS is not defined in the DAT File, then YSCE will use the equivalent of "RADARCRS 1.0".
+
+```
+RADARCRS 0.8
+RADARCRS 1.5
+```
+
+### BMBAYRCS
+
+BMBAYRCS is an optional DATVAR and defines the increase in RCS when the internal weapons bays of an aircraft are open. If BMBAYRCS is not defined in the DAT File, then YSCE usees the equivalent of "BMBAYCRS 0.0".
+
+```
+BMBAYRCS 0.2
+BMBAYRCS 5.0
+```
+
+<br>
+<br>
+
+## Flight Control & Handling Qualities 
+
+There are are a variety of ways that the handling qualities of a YSCE aircraft can be tweaked. To see how these DATVARs impact the performance of the aircraft, refer to the Physics Page.
+
+### MANESPD1
+This required DATVAR defines the minimum maneuverable airspeed for the aircraft. If flying below this airspeed, flight control inputs will not change the flight path of the aircraft. The value of this DATVAR must always be less than [MANESPD2](#mansped2).
+```
+MANESPD1 100kt
+```
+
+### MANESPD2
+This required DATVAR defines the fully maneuverable airspeed. Above this airspeed, flight control inputs will have their full effect. If flying between [MANESPD1](#mansped1) and MANESPD2, the flight controls will have an effectiveness proportinal to the difference between [MANESPD1](#mansped1) and MANESPD2 and the current airspeed. The value of this DATVAR must always be greater than [MANESPD1](#mansped1).
+```
+MANESPD2 150kt
+```
+
+### CPITMANE
+This required DATVAR defines the Pitch Axis Maneuverability Constant. This defines how quickly an aircraft will respond to pitch inputs. The higher the value, the more responsive the aircraft is to Pitch Inputs, and also turn radius. Fighter aircraft like an F-16 might use a value of 10, whereas a Passenger aircraft like a Boeing 737 might use 5. When combined with [CPITSTAB](#cpitstab), the Pitch behavior of an aircraft can be defined.
+```
+CPITMANE 5.5
+```
+
+### CPITSTAB
+This required DATVAR is for the Pitch Axis Stability Constant. In YSCE, this defines how sensitive the aircraft is to distrubance "wandering" in the Pitch Axis. A lower value for fighter aircraft around 1.0 means that the aircraft will tend to rock around, while a higher value means the aircraft will feel heavier and not move as rapidly in the pitch axis.
+```
+CPITSTAB 12
+CPITSTAB 1.0
+```
+
+### CYAWMANE
+
+This required DATVAR is for the Yaw Maneuverability Constant. In YSCE, this defines how quickly an aircraft responds to yaw inputs. The higher the value, the more responsive the aircraft is to Yaw Inputs. 
+
+```
+CYAWMANE 5.0
+```
+
+### CYAWSTAB
+
+This required DATVAR is for the Yaw Stability Constant. In YSCE, this defines how sensitive the aircraft is to distrubance "wandering" in the Yaw Axis. A lower value for fighter aircraft around 1.0 means that the aircraft will tend to rock around, while a higher value means the aircraft will feel heavier and not move as rapidly in the yaw axis.
+```
+CYAWSTAB 3.0
+```
+
+### CROLLMAN
+This required DATVAR is for the Roll Maneuverability Constant and defines how quickly the aircraft will respond to roll commands. The lower the number, the slower the aircraft will roll and the heavier it will feel.
+```
+CROLLMAN 1.0
+CROLLMAN 3.0
+```
+
+<br>
+<br>
+
+## Post-Stall Maneuverability 
+Unless the DATVARs defined in this section are defined in the DAT file, the player will have little-to-no control over their attitude in the post-stall flight regime until they accelerate sufficiently to regain aerodynamic flight control effectiveness. These DATVARs are intended to emulate the aircraft attitude control possible with thrust vectoring nozzles, like those found on the F-22 or Su-57. Therefore they have a throttle and airspeed component to overall effectiveness. 
+
+Refer to the YSCE Physics documentation for more infrmation about how these DATVARs control the aircraft in the post-stall flight regime.
+
+When creating a DAT file that will utilize post-stall maneuverability, it is recomended that the creator define all Post-stall maneuverability variables here to ensure that their full vision is defined. The primary exception to this is when trying to create a helicopter in YSFlight 2015 thru 2018 releases where a small Post-stall maneuverabiltiy patch is required.
+
+### YSFlight 2015 Thru 2018 Helicopter Patch.
+Add the following to all helicopter DAT files for these YSFlight releases:
+
+```
+PSTMPWR1 -0.1
+PSTMPWR2 -0.1
+```
+
+
+### PSTMPTCH
+This optional DATVAR controls the post-stall maneuverability of an aircraft in the pitch axis. This defines the maxium pitch attitude change (in degrees per second) that the player can input in the post-stall flight regime. When not installed, YSCE will default to the equivalent of "PSTMPTCH 0.0deg".
+
+```
+PSTMPTCH 10.0deg
+PSTMPTCH 25deg
+```
+
+
+### PSTMYAW_
+This optional DATVAR controls the post-stall maneuverability of an aircraft in the yaw axis. This defines the maxium yaw attitude change (in degrees per second) that the player can input in the post-stall flight regime. When not installed, YSCE will default to the equivalent of "PSTMYAW_ 0.0deg".
+```
+PSTMYAW_ 90deg
+```
+
+### PSTMROLL
+This optional DATVAR controls the post-stall maneuverability of an aircraft in the roll axis. This defines the maxium roll attitude change (in degrees per second) that the player can input in the post-stall flight regime. When not installed, YSCE will default to the equivalent of "PSTMROLL 0.0deg".
+```
+PSTMROLL 90deg
+```
+
+### PSTMSPD1
+This optional DATVAR defines the speed below which the post-stall maneuverability controls are fully effective from a velocity perspective. PSTMSPD1 must always be slower than [PSTMSPD2](#pstmspd2). When PSTMSPD1 is not defined, YSCE will default to the equivalent of "PSTMSPD1 99998.0m/s".
+```
+PSTMSPD1 100kt
+PSTMSPD1 40m/s
+PSTMSPD1 0.1MACH
+```
+
+### PSTMSPD2
+This optional DATVAR defines the speed below which the post-stall maneuverability controls start to become effective from a velocity perspective. PSTMSPD2 must always be faster than [PSTMSPD1](#pstmspd1). When PSTMSPD2 is not defined, YSCE will default to the equivalent of "PSTMSPD2 99999.0m/s".
+```
+PSTMSPD2 120kt
+PSTMSPD2 45m/s
+PSTMSPD2 0.15MACH
+```
+
+### PSTMPWR1
+This optional DATVAR defines the speed below which the post-stall maneuverability controls start to become effective from a throttle prespective.  PSTMPWR1 must always be equal to or less than [PSTMPWR2](#pstmpwr2). When PSTMPWR1 is not defined, YSCE will default to the equivalent of "PSTMPWR1 0.15".
+```
+PSTMPWR1 0.1
+PSTMPWR1 0.6
+```
+
+
+### PSTMPWR2
+This optional DATVAR defines the speed below which the post-stall maneuverability controls start to become effective from a throttle prespective.  PSTMPWR2 must always be equal to or higher than [PSTMPWR1](#pstmpwr1). When PSTMPWR1 is not defined, YSCE will default to the equivalent of "PSTMPWR2 0.8".
+```
+PSTMPWR2 0.8
+PSTMPWR2 0.9
+```
+
 
 <br>
 
@@ -1153,66 +1367,109 @@ This table provides a summary of the YSCE Aircraft DATVARs and their expected da
 
 | DAT Variable | Data Type | Definition / Purpose | Unit Type(s) | Required? | Category | 
 | ------------ | ---| ---------- | --------------- | --------------- | ---- |
-|[IDENTIFY](#IDENTIFY) | String | The name of the aircraft as it should be displayed in YSCE | N/A | Yes | [Admin](#administrative-datvars) | 
-| [SUBSTANM](#SUBSTNAM) | String | The name of the aircraft that should be rendered in place of this aircraft if the user does not have it installed. | N/A | Recommended | [Admin](#administrative-datvars) | 
-| [CATEGORY](#CATEGORY) | String | Provides basic sorting and similar performance matching for simulations and Autopilot performance buckets | N/A | Yes | [Admin](#administrative-datvars) | 
-| [AIRCLASS](#AIRCLASS) | String | Unlocks helicopter-unique performance and handling. | N/A | Yes (Helicopters) | [Admin](#administrative-datvars) | 
- | --- | --- | --- | --- | --- | --- |
-| [FUELMILI](#FUELMILI) | Float | The fuel consumption (weight per second) of a propeller or jet engine when operating at 100% throttle without afterburner.  | Weight | Yes | [Engine](#Engine-DATVARs) | 
-| [THRSTREV](#THRSTREV) | Float | The percentage of the engine's thrust that can be produced in reverse | N/A | No | [Engine](#Engine-DATVARs) | 
-| [AFTBURNR](#AFTBURNR) | Boolean | Indication if the aircraft has an after-burning jet engine | N/A | Yes (Afterburner) | [Jet Engine](#Jet-Engine-DATVARs) | 
-| [THRAFTBN](#THRAFTBN) | Float | The maximum thrust of a jet engine when the afterburner is engaged at 100% throttle at sea level. Requires AFTBURNR TRUE. | Weight | Yes  (Afterburner) | [Jet Engine](#Jet-Engine-DATVARs) |
-| [THRMILIT](#THRMILIT) | Float | The maximum thrust of a jet engine when operation 100% throttle without the afterburner engaged at seal level. | Weight | Yes (Jets) | [Jet Engine](#Jet-Engine-DATVARs) | 
-| [FUELABRN](#FUELABRN) | Float | The fuel consumption (weight per second) of a jet engine when operating with the afterburner engaged at any throttle setting | Weight | Yes (Afterburner) | [Jet Engine](#Jet-Engine-DATVARs) | 
-| [PROPEFCY](#PROPEFCY) | Float | The percent efficiency (decimal) of a propeller engine's propeller | N/A | Recommended  (Propeller) | [Propeller Engine](#propeller-datvars) | 
-| [PROPELLR](#PROPELLR) | Float | The power of a propeller engine | Power | Yes (Propellers) | [Propeller Engine](#propeller-datvars) | 
-| [PROPVMIN](#PROPVMIN) | Float | The speed above which static propeller thrust calculation is disabled | Speed | Recommended (Propeller) | [Propeller Engine](#propeller-datvars) | 
- | --- | --- | --- | --- | --- | --- |
-| [COCKPITP](#COCKPITP) | Float | The position of the cockpit F1 View point | Length | Yes | [Cockpit](#Cockpit-DATVARs) | 
-| [COCKPITA](#COCKPITA) | Float | The neutral view direction of the Cockpit F1 View Point | Angle | No | [Cockpit](#Cockpit-DATVARs) |
-| [INSTPANL](#INSTPANL) | String | If an instrument panel should be displayed in place of the HUD and the filepath to a custom instrument panel. | N/A | No | [Cockpit](#Cockpit-DATVARs) | 
-| [ISPNLPOS](#ISPNLPOS) | Float | The position of the instrument panel relative to the COCKPITP coordinates. | Length | No | [Cockpit](#Cockpit-DATVARs) | 
-| [ISPNLSCL](#ISPNLSCL) | Float | Controls the scale of the instrument panel | N/A | No | [Cockpit](#Cockpit-DATVARs) | 
-| [ISPNLATT](#ISPNLATT) | Float | Controls the rotational attitude of the instrument panel | Angle  | No | [Cockpit](#Cockpit-DATVARs) | 
-| [ISPNLHUD](#ISPNLHUD) | Boolean | Allows both HUD and instrument panel | N/A  | No | [Cockpit](#Cockpit-DATVARs) | 
-| [EXCAMERA](#EXCAMERA) | String<br>Float<br>Tag | Provides additional fixed viewpoints the player can cycle through by pressing F1. | Length<br>Angle | No | [Cockpit](#Cockpit-DATVARs) | 
-| [SCRNCNTR](#SCRNCNTR) | Float | Controls where the view point is relative to the screen.  | N/A  | No | [Cockpit](#Cockpit-DATVARs) | 
-| [LOOKOFST](#LOOKOFST) | Float | Modifies the F7 and F8 view points | Length | No | [Cockpit](#Cockpit-DATVARs) | 
-| [INITZOOM](#INITZOOM) | Float | Defines the initial zoom level | N/A | No | [Cockpit](#Cockpit-DATVARs) |
- | --- | --- | --- | --- | --- | --- |
-| LEFTGEAR | Float | Location of Left Landing Gear | Length | No | [Landing Gear](#landing--arresting-gear) |
-| RIGHGEAR | Float | Location of Right Landing Gear | Length | No | [Landing Gear](#landing--arresting-gear) |
-| WHELGEAR | Float | Location of Nose/Tail Wheel | Length | No | [Landing Gear](#landing--arresting-gear) |
-| ARRESTER | Float | Location of Arresting Hook Point | Length | No | [Landing Gear](#landing--arresting-gear) |
-| RETRGEAR | Boolean | Indication if the Aircraft's landing gear are retractable | N/A | No | [Landing Gear](#landing--arresting-gear) |
-| CDBYGEAR | float | The change to the Aircraft's Drag Coefficient by extending the landing gear | N/A | No | [Landing Gear](#landing--arresting-gear) |
-| GEARHORN | Boolean | Suppresses the audio que that the landing gear are not extended when in a landing configuration | N/A | No | [Landing Gear](#landing--arresting-gear) |
- | --- | --- | --- | --- | --- | --- |
-| SMOKEGEN | Float | Location of Smoke Generator | Length | No | Smoke |
-| SMOKECOL | Integer<br>String | Default color of smoke generator(s) | N/A | No | Smoke | 
-| SMOKEOIL | Float | Weight of Smoke Generation Equipment | Weight | No | Smoke |
- | --- | --- | --- | --- | --- | --- |
-| TRSTVCTR | Boolean | Indication if the aircraft has off-centerline thrust directions | N/A | No | Thrust Vectoring |
-| TRSTDIR0 | Length | The neutral / normal conventional flight thrust direction vector | Length | No | Thrust Vectoring |
-| TRSTDIR1 | Length | The diverted thrust direction vector | Length | No | Thrust Vectoring |
- | --- | --- | --- | --- | --- | --- |
- | VARGEOMW | Boolean | Controls if an Aircraft has Variable Geometry Wings  | N/A  | No |  VGW |
- | VAPORPO0 | Float | Wingtip position when wings are fully swept back | Length | No |  VGW | 
- | VAPORPO1 | Float | Wingtop position when wings are fully swept forward | Length | No |  VGW |
- | VGWSPED1 | Float | Speed at which wings automatically begin to sweep back | Speed | No |  VGW |
- | VGWSPED2 | Float | Speed at which wings automatically reach fully swept back | Speed | No |  VGW |
- | VRGMNOSE | Boolean | If the VGW definition is for a nose (concorde) | N/A | No |  VGW |
- | CTLATVGW | Boolean | If the VGW is controlled by YSCE  | N/A | No |  VGW |
- | CTLINVGW | Percent | The initial VGW position | N/A | No |  VGW |
- | CLVARGEO | Float | The change in Life Coefficient due to VGW | N/A | No |  VGW |
- | CDVARGEO | Float | The change in Drag Coefficinet due to VGW |  N/A | No |  VGW |
- | --- | --- | --- | --- | --- | --- |
- | CLBYFLAP | Float | Increase in Lift Coefficient due to full flaps | N/A | No | Flaps|
-| CDBYFLAP | Float | Increase in Drag Coefficient due to full flaps | N/A | No | Flaps|
-| FLAPPOSI | Float | Defines custom flap positions | N/A | No | Flaps |
-| CTLIFLAP | Float | Defines the intial flap position when the aircraft spawns. | N/A | No | Flaps |
+| [IDENTIFY](#identify) | String | The name of the aircraft as it should be displayed in YSCE | N/A | Yes | [Admin](#administrative-datvars) | 
+| [SUBSTANM](#substnam) | String | The name of the aircraft that should be rendered in place of this aircraft if the user does not have it installed. | N/A | Recommended | [Admin](#administrative-datvars) | 
+| [CATEGORY](#category) | String | Provides basic sorting and similar performance matching for simulations and Autopilot performance buckets | N/A | Yes | [Admin](#administrative-datvars) | 
+| [AIRCLASS](#airclass) | String | Unlocks helicopter-unique performance and handling. | N/A | Yes (Helicopters) | [Admin](#administrative-datvars) | 
+|  |
+| [FUELMILI](#fuelmili) | Float | The fuel consumption (weight per second) of a propeller or jet engine when operating at 100% throttle without afterburner.  | Weight | Yes | [Engine](#Engine-DATVARs) | 
+| [THRSTREV](#thrstrev) | Float | The percentage of the engine's thrust that can be produced in reverse | N/A | No | [Engine](#Engine-DATVARs) | 
+| [AFTBURNR](#aftburnr) | Boolean | Indication if the aircraft has an after-burning jet engine | N/A | Yes (Afterburner) | [Jet Engine](#Jet-Engine-DATVARs) | 
+| [THRAFTBN](#thraftbn) | Float | The maximum thrust of a jet engine when the afterburner is engaged at 100% throttle at sea level. Requires AFTBURNR TRUE. | Weight | Yes  (Afterburner) | [Jet Engine](#Jet-Engine-DATVARs) |
+| [THRMILIT](#thrmilit) | Float | The maximum thrust of a jet engine when operation 100% throttle without the afterburner engaged at seal level. | Weight | Yes (Jets) | [Jet Engine](#Jet-Engine-DATVARs) | 
+| [FUELABRN](#fuelabrn) | Float | The fuel consumption (weight per second) of a jet engine when operating with the afterburner engaged at any throttle setting | Weight | Yes (Afterburner) | [Jet Engine](#Jet-Engine-DATVARs) | 
+| [CTLABRNR](#ctlabrnr) | Boolean | Allows YSCE control over the afterburner | N/A | No | [Jet Engine](#Jet-Engine-DATVARs) | 
+| [PROPEFCY](#propefcy) | Float | The percent efficiency (decimal) of a propeller engine's propeller | N/A | Recommended  (Propeller) | [Propeller Engine](#propeller-datvars) | 
+| [PROPELLR](#propellr) | Float | The power of a propeller engine | Power | Yes (Propellers) | [Propeller Engine](#propeller-datvars) | 
+| [PROPVMIN](#propvmin) | Float | The speed above which static propeller thrust calculation is disabled | Speed | Recommended (Propeller) | [Propeller Engine](#propeller-datvars) | 
+|  |
+| [COCKPITP](#cockpitp) | Float | The position of the cockpit F1 View point | Length | Yes | [Cockpit](#Cockpit-DATVARs) | 
+| [COCKPITA](#cockpita) | Float | The neutral view direction of the Cockpit F1 View Point | Angle | No | [Cockpit](#Cockpit-DATVARs) |
+| [INSTPANL](#instpanl) | String | If an instrument panel should be displayed in place of the HUD and the filepath to a custom instrument panel. | N/A | No | [Cockpit](#Cockpit-DATVARs) | 
+| [ISPNLPOS](#ispnlpos) | Float | The position of the instrument panel relative to the COCKPITP coordinates. | Length | No | [Cockpit](#Cockpit-DATVARs) | 
+| [ISPNLSCL](#ispnlscl) | Float | Controls the scale of the instrument panel | N/A | No | [Cockpit](#Cockpit-DATVARs) | 
+| [ISPNLATT](#ispnlatt) | Float | Controls the rotational attitude of the instrument panel | Angle  | No | [Cockpit](#Cockpit-DATVARs) | 
+| [ISPNLHUD](#ispnlhud) | Boolean | Allows both HUD and instrument panel | N/A  | No | [Cockpit](#Cockpit-DATVARs) | 
+| [EXCAMERA](#excamera) | String<br>Float<br>Tag | Provides additional fixed viewpoints the player can cycle through by pressing F1. | Length<br>Angle | No | [Cockpit](#Cockpit-DATVARs) | 
+| [SCRNCNTR](#scrncntr) | Float | Controls where the view point is relative to the screen.  | N/A  | No | [Cockpit](#Cockpit-DATVARs) | 
+| [LOOKOFST](#lookofst) | Float | Modifies the F7 and F8 view points | Length | No | [Cockpit](#Cockpit-DATVARs) | 
+| [INITZOOM](#initzoom) | Float | Defines the initial zoom level | N/A | No | [Cockpit](#Cockpit-DATVARs) |
+| |
+| [LEFTGEAR](#leftgear) | Float | Location of Left Landing Gear | Length | No | [Landing Gear](#landing--arresting-gear) |
+| [RIGHGEAR](#righgear) | Float | Location of Right Landing Gear | Length | No | [Landing Gear](#landing--arresting-gear) |
+| [WHELGEAR](#whelgear) | Float | Location of Nose/Tail Wheel | Length | No | [Landing Gear](#landing--arresting-gear) |
+| [ARRESTER](#arrester) | Float | Location of Arresting Hook Point | Length | No | [Landing Gear](#landing--arresting-gear) |
+| [RETRGEAR](#retrgear) | Boolean | Indication if the Aircraft's landing gear are retractable | N/A | No | [Landing Gear](#landing--arresting-gear) |
+| [CDBYGEAR](#cdbygear) | float | The change to the Aircraft's Drag Coefficient by extending the landing gear | N/A | No | [Landing Gear](#landing--arresting-gear) |
+| [GEARHORN](#gearhorn) | Boolean | Suppresses the audio que that the landing gear are not extended when in a landing configuration | N/A | No | [Landing Gear](#landing--arresting-gear) |
+| [CTLLDGEA](#ctlldgea) | Boolean | Controls the landing gear extenstion or retraction | N/A | No | [Landing Gear](#landing--arresting-gear)|
+| [CTLBRAKE](#ctlbrake) | Boolean | Controls the brakes | N/A | No | [Landing Gear](#landing--arresting-gear)|
+|  |
+| [SMOKEGEN](#smokegen) | Float | Location of Smoke Generator | Length | No | [Smoke](#Smoke) |
+| [SMOKECOL](#smokecol) | Integer<br>String | Default color of smoke generator(s) | N/A | No | [Smoke](#Smoke) | 
+| [SMOKEOIL](#smokeoil) | Float | Weight of Smoke Generation Equipment | Weight | No | [Smoke](#Smoke) |
+|  |
+| [TRSTVCTR](#trstvctr) | Boolean | Indication if the aircraft has off-centerline thrust directions | N/A | No | [Thrust Vectoring](#thrust-vectoring) |
+| [TRSTDIR0](#trstdir0) | Length | The neutral / normal conventional flight thrust direction vector | Length | No | [Thrust Vectoring](#thrust-vectoring) |
+| [TRSTDIR1](#trstdir1) | Length | The diverted thrust direction vector | Length | No | [Thrust Vectoring](#thrust-vectoring) |
+|  |
+| [VARGEOMW](#vargeomw) | Boolean | Controls if an Aircraft has Variable Geometry Wings  | N/A  | No |  [VGW](#variable-geometry-wing) |
+| [VAPORPO0](#vaporpo0) | Float | Wingtip position when wings are fully swept back | Length | No |  [VGW](#variable-geometry-wing) | 
+| [VAPORPO1](#vaporpo1) | Float | Wingtop position when wings are fully swept forward | Length | No |  [VGW](#variable-geometry-wing) |
+| [VGWSPED1](#vgwsped1) | Float | Speed at which wings automatically begin to sweep back | Speed | No |  [VGW](#variable-geometry-wing) |
+| [VGWSPED2](#vgwsped2) | Float | Speed at which wings automatically reach fully swept back | Speed | No |  [VGW](#variable-geometry-wing) |
+| [VRGMNOSE](#vrgmnose) | Boolean | If the VGW definition is for a nose (concorde) | N/A | No |  [VGW](#variable-geometry-wing) |
+| [CTLATVGW](#ctlatvgw) | Boolean | If the VGW is controlled by YSCE  | N/A | No |  [VGW](#variable-geometry-wing) |
+| [CTLINVGW](#ctlinvgw) | Percent | The initial VGW position | N/A | No |  [VGW](#variable-geometry-wing) |
+| [CLVARGEO](#clvargeo) | Float | The change in Life Coefficient due to VGW | N/A | No |  [VGW](#variable-geometry-wing) |
+| [CDVARGEO](#cdvargeo) | Float | The change in Drag Coefficinet due to VGW |  N/A | No |  [VGW](#variable-geometry-wing) |
+|  |
+| [CLBYFLAP](#clbyflap) | Float | Increase in Lift Coefficient due to full flaps | N/A | No | [Flaps](#flaps) |
+| [CDBYFLAP](#cdbyflap) | Float | Increase in Drag Coefficient due to full flaps | N/A | No | [Flaps](#flaps) |
+| [FLAPPOSI](#flapposi) | Float | Defines custom flap positions | N/A | No | [Flaps](#flaps) |
+| [CTLIFLAP](#ctliflap) | Float | Defines the intial flap position when the aircraft spawns. | N/A | No | [Flaps](#flaps) |
+|  |
+| [LOADWEPN](#loadwepn) | String | Automatically loads weapons when selecting aircraft. | N/A | No | [Weapons](#weapons) |
+| [WPNSHAPE](#wpnshape) | String | Defines a custom mesh for weapons in-game. | N/A | No | [Weapons](#weapons) |
+| [HRDPOINT](#hrdpoint) | Float<br>String | Defines a custom weapon hardpoint | Length | No | [Weapons](#weapons) |
+| [GUNPOWER](#gunpower) | Integer | Defines the damage a machine gun bullet does | N/A | No | [Weapons](#weapons) |
+| [LMTBYHDP](#lmtbyhdp) | Boolean | Limits the number of a type of weapon that can be loaded based on HRDPOINT availability | N/A | No | [Weapons](#weapons) |
+|  |
+| [RADARCRS](#radarcrs) | Float | Base aircraft RCS level | N/A | No | [Radar Cross Section](#radar-cross-section) |
+| [BMBAYRCS](#bmbayrcs) | Float | Level of added RCS when Bomb Bays are Fully Open | N/A | No | [Radar Cross Section](#radar-cross-section) |
+|  |
+| [MANESPD1](#manespd1) | Float | Minimum Maneuverable Speed | Speed | Yes | [Controls](#flight-control--handling-qualities)|
+| [MANESPD2](#manespd2) | Float | Fully Maneuverable Speed | Speed | Yes | [Controls](#flight-control--handling-qualities)|
+| [CPITMANE](#cpitmane) | Float | The Pitch Axis Maneuverability Constant | N/A  | Yes | [Controls](#flight-control--handling-qualities)|
+| [CPITSTAB](#cpitstab) | Float | The Pitch Axis Stability Constant | N/A  | Yes | [Controls](#flight-control--handling-qualities)|
+| [CYAWMANE](#cyawmane) | Float | The Yaw Axis Maneuverability Constant | N/A  | Yes | [Controls](#flight-control--handling-qualities)|
+| [CYAWSTAB](#cyawstab) | Float | The Yaw Axis Stability Constant | N/A  | Yes | [Controls](#flight-control--handling-qualities)|
+| [CROLLMAN](#crollman) | Float | The Roll Maneuverability Constant | N/A  | Yes | [Controls](#flight-control--handling-qualities)|
+|  |
+| [PSTMPTCH](#pstmptch) | Float | Maximum pitch angle rate of change in post-stall regime | Angle | No | [Post-Stall](#post-stall-maneuverability) |
+| [PSTMYAW_](#pstmyaw_) | Float | Maximum yaw angle rate of change in post-stall regime | Angle | No | [Post-Stall](#post-stall-maneuverability) |
+| [PSTMROLL](#pstmroll) | Float | Maximum roll angle rate of change in post-stall regime | Angle | No | [Post-Stall](#post-stall-maneuverability) |
+| [PSTMSPD1](#pstmspd1) | Float | Speed below which post-stall maneuverability is fully effective | Speed | No | [Post-Stall](#post-stall-maneuverability) |
+| [PSTMSPD2](#pstmspd2) | Float | Speed above which post-stall maneuverabiltiy is not availble | Speed | No | [Post-Stall](#post-stall-maneuverability) |
+| [PSTMPWR1](#pstmpwr1) | Float | Throttle below which post-stall maneuverability is not available | Percent | No | [Post-Stall](#post-stall-maneuverability) |
+| [PSTMPWR2](#pstmpwr1) | Float | Throttle above which post-stall maneuverability is fully effective  | Percent | No | [Post-Stall](#post-stall-maneuverability) |
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+<br>
+
+***
 
 
 # Depreciated DATVARs
@@ -1227,3 +1484,34 @@ YSFlight evolved over nearly 2 decades of development. As such [Captain YS](http
 * AGMSLOT_
 * BOMBSLOT
 * RKTSLOT_
+
+
+
+### Alternate Weapon Visibility, Max Number, and Initial Quantities
+
+While [HRDPOINT](#hrdpoint), [LMTBYHDP](#lmtbyhdp), and [LOADWEPN](#loadwepn) are the prefered method to define weapon quantities and visibility, YSCE retains some legacy weapon loading and configuring DATVARs that are broadly categorized into three areas outlined below. Please keep in mind that these are being retired and depreciated in YSCE, so are not recomended for new aircraft development.
+
+* Initial quantity of a weapon defined, filling the first available HRDPOINT slot suitable for the weapon type.
+* The maximum number of a weapon that can be loaded by the aircraft, even if there are extra HRDPOINTs that could hold them.
+* If the weapon type is invisible across all HRDPOINTs.
+
+
+| Weapon | Init DATVAR | Max # DATVAR | Weapons Visible |
+| --- | :-: | :-: | :-: |
+| AIM9 | INITIAAM | MAXNMAAM | AAMVISIB |
+| AIM9X | INITAAAM | MAXNAAMM  | AAMVISIB |
+| AIM120 | INITAAMM | MAXNAAMM | AAMVISIB |
+| AGM65 | INITIAGM | MAXNMAGM | AGMVISIB | 
+| B250 | INITB250 | MAXNB250 | BOMVISIB  |
+| B500 | INITBOMB | MAXNBOMB | BOMVISIB |
+| B500HD | INITHDBM | MAXNBOMB | BOMVISIB |
+| FLR | - | - | - |
+| IFLR | INITFLR [1] | MAXNMFLR | - |
+| RKT | INITRCKT | MAXNMRKT | RKTVISIB|
+| FUEL | INITFUEL [2]| - | - |
+| GUN | INITIGUN | MAXNMGUN | - |
+
+[1] Defaults to 20 if not defined in the DAT File<br>
+[2] Require individual LOADWEPN FUEL calls for each fuel tank with custom fuel values.
+
+ As shown, not all weapon types have DATVARs for all options and some share DATVARs. This is a function of the advances with the HRDPOINT system, which overtook and repaled the old weapon slot system, which is now depreciated in YSCE.
